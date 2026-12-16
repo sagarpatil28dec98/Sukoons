@@ -7,8 +7,19 @@ const { isValidEmail, isValidPhone } = require('../utils/helpers');
 
 const router = express.Router();
 
+const PLANS = {
+  trial: { key: 'trial', label: '1-on-1 Trial Audio Session', amountInr: 99, amountPaise: 9900 },
+  monthly: { key: 'monthly', label: 'Monthly Calm Pack (8 Sessions)', amountInr: 2499, amountPaise: 249900 },
+  quarterly: { key: 'quarterly', label: 'Quarterly Fluency Pack (24 Sessions)', amountInr: 6499, amountPaise: 649900 },
+};
+
+function getPlan(raw) {
+  return PLANS[String(raw || 'trial').toLowerCase()] || PLANS.trial;
+}
+
 router.get('/checkout', (req, res) => {
   const db = getDb();
+  const plan = getPlan(req.query.plan);
   const todayIso = new Date().toISOString().slice(0, 10);
   const slots = db
     .prepare(
@@ -21,13 +32,14 @@ router.get('/checkout', (req, res) => {
     .all(todayIso);
 
   res.locals.seo = buildSeo({
-    title: `Book Trial @ ₹99 — Checkout | ${res.locals.settings.site_name || 'Find Sukoons'}`,
-    description: 'Pay ₹99 via Razorpay or Stripe, verify your mobile number, and book your 1-on-1 trial session.',
+    title: `${plan.label} (₹${plan.amountInr}) — Checkout | ${res.locals.settings.site_name || 'Find Sukoons'}`,
+    description: `Pay ₹${plan.amountInr} via Razorpay or Stripe, verify your mobile number, and book your 1-on-1 session.`,
     path: '/checkout',
   });
 
   res.render('public/checkout', {
     activeNav: 'consultation',
+    plan,
     slots,
     razorpayEnabled: Boolean(env.RAZORPAY_KEY_ID && env.RAZORPAY_KEY_SECRET),
     stripeEnabled: Boolean(env.STRIPE_SECRET_KEY && env.STRIPE_PUBLISHABLE_KEY),
