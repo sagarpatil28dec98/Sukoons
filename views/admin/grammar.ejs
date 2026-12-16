@@ -1,0 +1,54 @@
+<%- include('../partials/head') %>
+<%- include('../partials/header') %>
+<%- include('../partials/flash') %>
+
+<div class="container portal-shell">
+  <%- include('./sidebar') %>
+
+  <div class="portal-main">
+    <p class="kicker-ink">Admin Portal</p>
+    <h1>Manage Grammar Lessons</h1>
+
+    <form method="post" action="/admin/grammar" class="card" style="margin-bottom:1.5rem;">
+      <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+      <% if (editTopic) { %><input type="hidden" name="id" value="<%= editTopic.id %>"><% } %>
+      <h2><%= editTopic ? 'Edit Grammar Lesson #' + editTopic.topic_number : 'Add New Grammar Lesson' %></h2>
+      <div class="form-grid">
+        <div class="field"><label for="g_num">Topic Number</label><input id="g_num" type="number" name="topic_number" value="<%= editTopic ? editTopic.topic_number : topics.length + 1 %>" min="1" required></div>
+        <div class="field"><label for="g_title">Title</label><input id="g_title" type="text" name="title" required value="<%= editTopic ? editTopic.title : '' %>"></div>
+        <div class="field"><label for="g_slug">URL Slug</label><input id="g_slug" type="text" name="slug" value="<%= editTopic ? editTopic.slug : '' %>" placeholder="auto-generated if blank"></div>
+        <div class="field"><label for="g_lvl">Level</label><select id="g_lvl" name="level"><% ['Beginner', 'Intermediate', 'Advanced'].forEach((lvl) => { %><option value="<%= lvl %>" <%= editTopic && editTopic.level === lvl ? 'selected' : '' %>><%= lvl %></option><% }) %></select></div>
+        <div class="field"><label for="g_pub">Status</label><select id="g_pub" name="is_published"><option value="1" <%= !editTopic || editTopic.is_published ? 'selected' : '' %>>Published</option><option value="0" <%= editTopic && !editTopic.is_published ? 'selected' : '' %>>Draft</option></select></div>
+        <div class="field field-full"><label for="g_sum">Summary</label><input id="g_sum" type="text" name="summary" required value="<%= editTopic ? editTopic.summary : '' %>"></div>
+        <div class="field field-full"><label for="g_exp">Simple Explanation</label><textarea id="g_exp" name="explanation" required><%= editTopic ? editTopic.explanation : '' %></textarea></div>
+        <div class="field field-full"><label for="g_rules">Rules (one per line)</label><textarea id="g_rules" name="rules_text"><%= editTopic ? editTopic.rulesText : '' %></textarea></div>
+        <div class="field"><label for="g_ex">Examples (format: Sentence | Note)</label><textarea id="g_ex" name="examples_text"><%= editTopic ? editTopic.examplesText : '' %></textarea></div>
+        <div class="field"><label for="g_mis">Incorrect vs. Correct (format: Wrong =&gt; Right | Why)</label><textarea id="g_mis" name="mistakes_text"><%= editTopic ? editTopic.mistakesText : '' %></textarea></div>
+      </div>
+      <div style="display:flex; gap:0.6rem;">
+        <button class="btn btn-primary" type="submit"><%= editTopic ? 'Update Lesson' : 'Add Grammar Lesson' %></button>
+        <% if (editTopic) { %><a class="btn btn-ghost" href="/admin/grammar">Cancel Edit</a><% } %>
+      </div>
+    </form>
+
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>#</th><th>Title</th><th>Level</th><th>Rules</th><th>Status</th><th>Action</th></tr></thead>
+        <tbody>
+          <% topics.forEach((t) => { %>
+          <tr>
+            <td><strong><%= t.topic_number %></strong></td>
+            <td><a href="/english-grammar/<%= t.slug %>" target="_blank" style="font-weight:700;"><%= t.title %></a></td>
+            <td><span class="badge"><%= t.level %></span></td>
+            <td><%= t.rules.length %> rules</td>
+            <td><span class="badge <%= t.is_published ? 'badge-ok' : 'badge-warn' %>"><%= t.is_published ? 'Published' : 'Draft' %></span></td>
+            <td><a class="btn btn-ghost btn-sm" href="/admin/grammar?edit=<%= t.id %>">Edit</a></td>
+          </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<%- include('../partials/footer') %>

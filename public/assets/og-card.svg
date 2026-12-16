@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" fill="none">
+  <rect width="1200" height="630" fill="#0F5C46"/>
+  <circle cx="1060" cy="90" r="260" fill="#178563" opacity="0.5"/>
+  <circle cx="150" cy="540" r="220" fill="#2FA36B" opacity="0.25"/>
+  <rect x="88" y="96" width="64" height="64" rx="18" fill="#FFFFFF"/>
+  <path d="M104 123C104 116 110 110 117 110H131C138 110 144 116 144 123V132C144 139 138 145 131 145H120L109 152V143C106 140 104 136 104 132V123Z" fill="#147A58"/>
+  <text x="172" y="140" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="38" font-weight="800">Find Sukoons</text>
+  <text x="88" y="275" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="60" font-weight="800">English Grammar &amp;</text>
+  <text x="88" y="352" fill="#7CF0B4" font-family="system-ui, sans-serif" font-size="60" font-weight="800">Spoken Confidence</text>
+  <text x="88" y="425" fill="#DDF1E7" font-family="system-ui, sans-serif" font-size="28" font-weight="500">18 Grammar Topics · Practice Quizzes · 1-on-1 Audio Coaching</text>
+</svg>

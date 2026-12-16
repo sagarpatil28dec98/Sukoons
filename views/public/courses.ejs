@@ -1,0 +1,58 @@
+<%- include('../partials/head') %>
+<%- include('../partials/header') %>
+<%- include('../partials/flash') %>
+
+<section class="page-hero">
+  <div class="container">
+    <p class="kicker-ink">Courses &amp; Programs</p>
+    <h1>Choose the right English program for your goals</h1>
+    <p class="lede">Every program combines structured syllabus milestones with guided 1-on-1 speaking practice.</p>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0.5rem;">
+  <div class="container">
+    <div class="filter-pills">
+      <% ['All', 'Beginner', 'Intermediate', 'Advanced'].forEach((lvl) => { %>
+      <a class="pill <%= levelFilter === lvl ? 'is-active' : '' %>" href="/courses<%= lvl === 'All' ? '' : '?level=' + lvl %>"><%= lvl %></a>
+      <% }) %>
+    </div>
+
+    <div class="grid-2">
+      <% courses.forEach((c) => { %>
+      <article class="card">
+        <div style="display:flex; gap:0.5rem; flex-wrap:wrap; margin-bottom:0.65rem;">
+          <span class="badge"><%= c.level %></span>
+          <span class="badge" style="background:#fff;"><%= c.duration_weeks %> weeks</span>
+          <span class="badge" style="background:#fff;"><%= c.sessions_count %> live sessions</span>
+        </div>
+        <h2><a href="/courses/<%= c.slug %>" style="text-decoration:none; color:inherit;"><%= c.title %></a></h2>
+        <p style="color:var(--ink-2);"><%= c.summary %></p>
+        <p style="font-size:0.86rem; font-weight:700; color:var(--brand); margin-bottom:0.4rem;">Syllabus Highlights:</p>
+        <ul style="font-size:0.93rem; color:var(--ink-2);">
+          <% c.syllabus.slice(0, 4).forEach((item) => { %>
+          <li><%= item %></li>
+          <% }) %>
+        </ul>
+        <div class="card-footer">
+          <a class="btn btn-ghost btn-sm" href="/courses/<%= c.slug %>">Full Syllabus</a>
+          <% if (currentUser && currentUser.role === 'student') { %>
+            <% if (enrolledIds.has(c.id)) { %>
+              <span class="badge badge-ok">Enrolled</span>
+            <% } else { %>
+              <form method="post" action="/student/courses/<%= c.id %>/enroll" style="display:inline;">
+                <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                <button class="btn btn-primary btn-sm" type="submit">Enroll Now</button>
+              </form>
+            <% } %>
+          <% } else { %>
+            <a class="btn btn-primary btn-sm" href="/consultation?course=<%= c.slug %>">Book Consultation</a>
+          <% } %>
+        </div>
+      </article>
+      <% }) %>
+    </div>
+  </div>
+</section>
+
+<%- include('../partials/footer') %>

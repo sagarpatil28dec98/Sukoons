@@ -1,0 +1,41 @@
+<%- include('../partials/head') %>
+<%- include('../partials/header') %>
+<%- include('../partials/flash') %>
+
+<div class="container portal-shell">
+  <%- include('./sidebar') %>
+
+  <div class="portal-main">
+    <p class="kicker-ink">Admin Portal</p>
+    <h1>Send Announcements &amp; Student Notifications</h1>
+
+    <form method="post" action="/admin/announcements" class="card" style="margin-bottom:1.5rem;">
+      <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+      <h2>New Announcement</h2>
+      <div class="form-grid">
+        <div class="field"><label for="an_title">Title</label><input id="an_title" type="text" name="title" required></div>
+        <div class="field"><label for="an_target">Recipient</label><select id="an_target" name="target_user_id"><option value="">All Students (Broadcast)</option><% students.forEach((s) => { %><option value="<%= s.id %>"><%= s.name %> (<%= s.email %>)</option><% }) %></select></div>
+        <div class="field field-full"><label for="an_msg">Message</label><textarea id="an_msg" name="message" required></textarea></div>
+      </div>
+      <button class="btn btn-primary" type="submit">Send Announcement</button>
+    </form>
+
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Date</th><th>Recipient</th><th>Title</th><th>Message</th></tr></thead>
+        <tbody>
+          <% announcements.forEach((a) => { %>
+          <tr>
+            <td><%= a.created_at.slice(0, 16) %></td>
+            <td><span class="badge"><%= a.target_name || 'All Students' %></span></td>
+            <td><strong><%= a.title %></strong></td>
+            <td style="font-size:0.9rem; color:var(--ink-2);"><%= a.message %></td>
+          </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<%- include('../partials/footer') %>

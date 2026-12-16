@@ -1,0 +1,37 @@
+<%- include('../partials/head') %>
+<%- include('../partials/header') %>
+<%- include('../partials/flash') %>
+
+<div class="container portal-shell">
+  <%- include('./sidebar') %>
+
+  <div class="portal-main">
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem; margin-bottom:1.2rem;">
+      <div>
+        <p class="kicker-ink">Student Portal</p>
+        <h1 style="margin:0;">Notifications &amp; Announcements</h1>
+      </div>
+      <form method="post" action="/student/notifications/read-all">
+        <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+        <button class="btn btn-ghost btn-sm" type="submit">Mark Personal Read</button>
+      </form>
+    </div>
+
+    <% if (notifications.length) { %>
+      <% notifications.forEach((n) => { %>
+      <article class="card" style="margin-bottom:0.85rem;">
+        <div style="display:flex; justify-content:space-between; gap:0.5rem; margin-bottom:0.3rem;">
+          <strong><%= n.title %></strong>
+          <span class="badge"><%= n.type %></span>
+        </div>
+        <p style="margin-bottom:0.3rem; color:var(--ink-2);"><%= n.message %></p>
+        <span style="font-size:0.8rem; color:var(--ink-3);"><%= n.created_at %></span>
+      </article>
+      <% }) %>
+    <% } else { %>
+    <div class="empty-state">No notifications right now.</div>
+    <% } %>
+  </div>
+</div>
+
+<%- include('../partials/footer') %>

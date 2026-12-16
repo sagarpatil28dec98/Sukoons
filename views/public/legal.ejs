@@ -1,0 +1,23 @@
+<%- include('../partials/head') %>
+<%- include('../partials/header') %>
+<%- include('../partials/flash') %>
+
+<section class="page-hero">
+  <div class="container narrow">
+    <p class="kicker-ink">Legal &amp; Academy Policies</p>
+    <h1><%= page.title %></h1>
+    <p class="lede"><%= page.intro %></p>
+    <p class="byline">Last updated: <%= page.updated %></p>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0.5rem;">
+  <div class="container narrow prose">
+    <% page.sections.forEach((sec) => { %>
+    <h2><%= sec.heading %></h2>
+    <p><%= sec.body %></p>
+    <% }) %>
+  </div>
+</section>
+
+<%- include('../partials/footer') %>

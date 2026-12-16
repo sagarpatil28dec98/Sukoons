@@ -1,0 +1,29 @@
+<%- include('../partials/head') %>
+<%- include('../partials/header') %>
+<%- include('../partials/flash') %>
+
+<div class="container portal-shell">
+  <%- include('./sidebar') %>
+
+  <div class="portal-main">
+    <p class="kicker-ink">Student Portal</p>
+    <h1>Downloadable Study Materials</h1>
+    <div class="grid-2">
+      <% resources.forEach((r) => { %>
+      <article class="card">
+        <div style="display:flex; justify-content:space-between; margin-bottom:0.5rem;">
+          <span class="badge"><%= r.category %></span>
+          <span style="font-size:0.82rem; color:var(--ink-3);"><%= r.sizeLabel %></span>
+        </div>
+        <h3><%= r.title %></h3>
+        <p style="color:var(--ink-2); font-size:0.93rem;"><%= r.description %></p>
+        <div class="card-footer">
+          <a class="btn btn-primary btn-sm" href="/resources/<%= r.id %>/download">Download File</a>
+        </div>
+      </article>
+      <% }) %>
+    </div>
+  </div>
+</div>
+
+<%- include('../partials/footer') %>

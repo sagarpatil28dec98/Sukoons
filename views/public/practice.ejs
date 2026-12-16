@@ -1,0 +1,45 @@
+<%- include('../partials/head') %>
+<%- include('../partials/header') %>
+<%- include('../partials/flash') %>
+
+<section class="page-hero">
+  <div class="container">
+    <p class="kicker-ink">Practice &amp; Tests</p>
+    <h1>Grammar quizzes, fill-in-the-blanks, sentence correction &amp; comprehension</h1>
+    <p class="lede">Every quiz scores your answers immediately and provides plain-English explanations. Sign in to save your test history.</p>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0.5rem;">
+  <div class="container">
+    <div class="card card-muted" style="margin-bottom:1.8rem;">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem;">
+        <div>
+          <span class="badge">Recommended Starting Point</span>
+          <h2 style="margin-top:0.45rem; margin-bottom:0.35rem;">Free English Grammar &amp; Fluency Assessment</h2>
+          <p style="color:var(--ink-2); margin-bottom:0;">12 questions across Beginner, Intermediate, and Advanced usage to get your instant level recommendation.</p>
+        </div>
+        <a class="btn btn-primary" href="/assessment">Start Free Assessment →</a>
+      </div>
+    </div>
+
+    <h2>Practice Drills &amp; Topic Quizzes</h2>
+    <div class="grid-3">
+      <% quizzes.filter((q) => q.slug !== 'free-grammar-assessment').forEach((q) => { %>
+      <article class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:0.4rem; margin-bottom:0.55rem;">
+          <span class="badge"><%= q.quiz_type === 'comprehension' ? 'Reading Comprehension' : (q.quiz_type === 'grammar_topic' ? 'Grammar Quiz' : 'Practice Drill') %></span>
+          <span style="font-size:0.82rem; color:var(--ink-3); font-weight:600;"><%= q.question_count %> Qs · <%= q.level %></span>
+        </div>
+        <h3><%= q.title %></h3>
+        <p style="color:var(--ink-2); font-size:0.93rem;"><%= q.description %></p>
+        <div class="card-footer">
+          <a class="btn btn-ghost btn-sm" href="/practice/<%= q.slug %>">Start Quiz →</a>
+        </div>
+      </article>
+      <% }) %>
+    </div>
+  </div>
+</section>
+
+<%- include('../partials/footer') %>

@@ -1,0 +1,31 @@
+<%- include('../partials/head') %>
+<%- include('../partials/header') %>
+<%- include('../partials/flash') %>
+
+<div class="container portal-shell">
+  <%- include('./sidebar') %>
+
+  <div class="portal-main">
+    <p class="kicker-ink">Admin Portal</p>
+    <h1>Student Quiz &amp; Assessment Results</h1>
+
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Date</th><th>Learner</th><th>Quiz</th><th>Score</th><th>Recommended Level</th></tr></thead>
+        <tbody>
+          <% attempts.forEach((a) => { %>
+          <tr>
+            <td><%= a.created_at.slice(0, 16) %></td>
+            <td><strong><%= a.student_name || 'Guest Learner' %></strong><br><span style="font-size:0.82rem; color:var(--ink-3);"><%= a.student_email || 'Unregistered' %></span></td>
+            <td><%= a.quiz_title %></td>
+            <td><span class="badge <%= a.percentage >= 60 ? 'badge-ok' : 'badge-warn' %>"><%= a.score %> / <%= a.total_questions %> (<%= a.percentage %>%)</span></td>
+            <td><%= a.recommended_level || '—' %></td>
+          </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<%- include('../partials/footer') %>

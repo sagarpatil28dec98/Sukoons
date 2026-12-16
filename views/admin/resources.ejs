@@ -1,0 +1,50 @@
+<%- include('../partials/head') %>
+<%- include('../partials/header') %>
+<%- include('../partials/flash') %>
+
+<div class="container portal-shell">
+  <%- include('./sidebar') %>
+
+  <div class="portal-main">
+    <p class="kicker-ink">Admin Portal</p>
+    <h1>Upload PDFs &amp; Study Materials</h1>
+
+    <form method="post" action="/admin/resources" enctype="multipart/form-data" class="card" style="margin-bottom:1.5rem;">
+      <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+      <h2>Upload New Study Material</h2>
+      <div class="form-grid">
+        <div class="field"><label for="r_title">Title</label><input id="r_title" type="text" name="title" required></div>
+        <div class="field"><label for="r_cat">Category</label><select id="r_cat" name="category"><option>Grammar Notes</option><option>Vocabulary Lists</option><option>Daily Sentences</option><option>Worksheets</option><option>PDF Guides</option></select></div>
+        <div class="field"><label for="r_lvl">Level</label><select id="r_lvl" name="level"><option>All Levels</option><option>Beginner</option><option>Intermediate</option><option>Advanced</option></select></div>
+        <div class="field"><label for="r_file">File (PDF, DOCX, TXT — max 10 MB)</label><input id="r_file" type="file" name="file" accept=".pdf,.txt,.doc,.docx" required></div>
+        <div class="field field-full"><label for="r_desc">Description</label><textarea id="r_desc" name="description" required></textarea></div>
+      </div>
+      <button class="btn btn-primary" type="submit">Upload Resource</button>
+    </form>
+
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Title</th><th>Category</th><th>Size</th><th>Downloads</th><th>Action</th></tr></thead>
+        <tbody>
+          <% resources.forEach((r) => { %>
+          <tr>
+            <td><strong><%= r.title %></strong><br><span style="font-size:0.82rem; color:var(--ink-3);"><%= r.file_name %></span></td>
+            <td><span class="badge"><%= r.category %></span></td>
+            <td><%= r.sizeLabel %></td>
+            <td><%= r.download_count %></td>
+            <td style="display:flex; gap:0.4rem;">
+              <a class="btn btn-ghost btn-sm" href="/resources/<%= r.id %>/download">Download</a>
+              <form method="post" action="/admin/resources/<%= r.id %>/delete">
+                <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                <button class="btn btn-danger btn-sm" type="submit">Delete</button>
+              </form>
+            </td>
+          </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<%- include('../partials/footer') %>

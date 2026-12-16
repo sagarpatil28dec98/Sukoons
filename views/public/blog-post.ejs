@@ -1,0 +1,38 @@
+<%- include('../partials/head') %>
+<%- include('../partials/header') %>
+<%- include('../partials/flash') %>
+
+<article class="article">
+  <header class="page-hero">
+    <div class="container narrow">
+      <p class="kicker-ink"><a href="/blog" style="text-decoration:none; color:inherit;">← Blog</a> · <%= post.category %> · <%= post.read_time %></p>
+      <h1><%= post.title %></h1>
+      <p class="lede"><%= post.excerpt %></p>
+      <p class="byline">By <%= post.author_name %> · Published <%= post.published_at %></p>
+    </div>
+  </header>
+
+  <div class="container narrow prose" style="padding-bottom:2rem;">
+    <%- post.content %>
+
+    <aside class="article-cta">
+      <p style="margin-bottom:0;">Want personalized 1-on-1 audio feedback on your English clarity? <a href="/consultation">Book a 30-Minute Consultation Session</a> or test yourself with our <a href="/assessment">Free Grammar Assessment</a>.</p>
+    </aside>
+
+    <% if (related && related.length) { %>
+    <div style="margin-top:2.4rem;">
+      <h3>More Articles to Read Next</h3>
+      <div class="post-list">
+        <% related.forEach((r) => { %>
+        <div class="post-row">
+          <p class="post-meta"><span><%= r.category %></span> · <%= r.read_time %></p>
+          <a href="/blog/<%= r.slug %>" style="font-weight:700; text-decoration:none;"><%= r.title %></a>
+        </div>
+        <% }) %>
+      </div>
+    </div>
+    <% } %>
+  </div>
+</article>
+
+<%- include('../partials/footer') %>

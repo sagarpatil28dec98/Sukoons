@@ -1,0 +1,40 @@
+<%- include('../partials/head') %>
+<%- include('../partials/header') %>
+<%- include('../partials/flash') %>
+
+<section class="section">
+  <div class="container narrow" style="max-width:480px;">
+    <div class="card">
+      <p class="kicker-ink">Student Portal</p>
+      <h1>Sign in to Find Sukoons</h1>
+      <p style="color:var(--ink-2);">Access your enrolled courses, 18 grammar lessons, quiz history, and consultation bookings.</p>
+
+      <% if (formErrors && formErrors.length) { %>
+      <div class="alert alert-error">
+        <% formErrors.forEach((e) => { %><div><%= e %></div><% }) %>
+      </div>
+      <% } %>
+
+      <form method="post" action="/login" data-loading>
+        <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+        <input type="hidden" name="next" value="<%= nextUrl %>">
+        <div class="field">
+          <label for="email">Email Address</label>
+          <input id="email" type="email" name="email" required autofocus autocomplete="username" value="<%= formData.email || '' %>">
+        </div>
+        <div class="field">
+          <label for="password">Password</label>
+          <input id="password" type="password" name="password" required autocomplete="current-password">
+        </div>
+        <button class="btn btn-primary" type="submit" style="width:100%;">Log In</button>
+      </form>
+
+      <div style="margin-top:1.2rem; padding-top:1rem; border-top:1px solid var(--line-2); font-size:0.92rem; color:var(--ink-2);">
+        New to Find Sukoons? <a href="/register">Create a free student account</a>.<br>
+        Staff / Coach? <a href="/admin/login">Sign in to Admin Portal</a>.
+      </div>
+    </div>
+  </div>
+</section>
+
+<%- include('../partials/footer') %>

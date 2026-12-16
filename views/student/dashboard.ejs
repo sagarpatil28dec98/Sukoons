@@ -1,0 +1,125 @@
+<%- include('../partials/head') %>
+<%- include('../partials/header') %>
+<%- include('../partials/flash') %>
+
+<div class="container portal-shell">
+  <%- include('./sidebar') %>
+
+  <div class="portal-main">
+    <p class="kicker-ink">Student Portal</p>
+    <h1>Welcome back, <%= currentUser.name %></h1>
+    <p class="section-lead">Track your grammar lessons, course completion, test scores, and upcoming 1-on-1 audio sessions.</p>
+
+    <div class="grid-4" style="margin-bottom:1.4rem;">
+      <div class="card">
+        <span style="font-size:0.8rem; font-weight:700; color:var(--ink-3);">Course / Grammar Completion</span>
+        <strong style="font-size:1.75rem; color:var(--brand); margin:0.2rem 0;"><%= completionPct %>%</strong>
+        <div class="progress-track"><div class="progress-fill" style="width:<%= completionPct %>%"></div></div>
+      </div>
+      <div class="card">
+        <span style="font-size:0.8rem; font-weight:700; color:var(--ink-3);">Completed Lessons</span>
+        <strong style="font-size:1.75rem;"><%= completedCount %> / <%= totalTopicsCount %></strong>
+        <span style="font-size:0.84rem; color:var(--ink-2);">Grammar topics done</span>
+      </div>
+      <div class="card">
+        <span style="font-size:0.8rem; font-weight:700; color:var(--ink-3);">Pending Lessons</span>
+        <strong style="font-size:1.75rem;"><%= pendingCount %></strong>
+        <span style="font-size:0.84rem; color:var(--ink-2);">Remaining topics</span>
+      </div>
+      <div class="card">
+        <span style="font-size:0.8rem; font-weight:700; color:var(--ink-3);">Enrolled Courses</span>
+        <strong style="font-size:1.75rem;"><%= enrolledCourses.length %></strong>
+        <a href="/student/courses" style="font-size:0.84rem; font-weight:700;">Manage courses →</a>
+      </div>
+    </div>
+
+    <div class="grid-2" style="margin-bottom:1.4rem;">
+      <article class="card card-muted">
+        <p class="kicker-ink">Recommended Next Lesson</p>
+        <% if (recommendedNextLesson) { %>
+        <h3><%= recommendedNextLesson.topic_number %>. <%= recommendedNextLesson.title %></h3>
+        <p style="color:var(--ink-2); font-size:0.93rem;">Level: <%= recommendedNextLesson.level %> — includes rules, wrong-vs-right comparisons, exercises, and quiz.</p>
+        <div class="card-footer">
+          <a class="btn btn-primary btn-sm" href="/english-grammar/<%= recommendedNextLesson.slug %>">Start Lesson →</a>
+        </div>
+        <% } else { %>
+        <p>All grammar topics are complete! Keep practicing with our quizzes.</p>
+        <% } %>
+      </article>
+
+      <article class="card">
+        <p class="kicker-ink">Upcoming Consultation</p>
+        <% if (upcomingBooking) { %>
+        <h3><%= upcomingBooking.consultation_type %></h3>
+        <p style="margin-bottom:0.4rem;"><strong><%= upcomingBooking.booking_date %></strong> at <strong><%= upcomingBooking.booking_time %></strong></p>
+        <span class="badge badge-ok">Ref: <%= upcomingBooking.booking_ref %> · <%= upcomingBooking.status %></span>
+        <div class="card-footer">
+          <a class="btn btn-ghost btn-sm" href="/student/bookings">Manage Bookings</a>
+        </div>
+        <% } else { %>
+        <h3>No upcoming session scheduled</h3>
+        <p style="color:var(--ink-2); font-size:0.93rem;">Practice speaking live on a 30-minute 1-on-1 audio session with a coach.</p>
+        <div class="card-footer">
+          <a class="btn btn-primary btn-sm" href="/consultation">Book Consultation</a>
+        </div>
+        <% } %>
+      </article>
+    </div>
+
+    <div class="grid-2">
+      <article class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.7rem;">
+          <h3 style="margin:0;">Current Enrolled Courses</h3>
+          <a href="/courses" style="font-size:0.85rem; font-weight:700;">Browse All</a>
+        </div>
+        <% if (enrolledCourses.length) { %>
+        <% enrolledCourses.forEach((c) => { %>
+        <div style="padding:0.65rem 0; border-bottom:1px solid var(--line-2);">
+          <strong><a href="/courses/<%= c.slug %>" style="text-decoration:none;"><%= c.title %></a></strong>
+          <div style="font-size:0.84rem; color:var(--ink-2);"><%= c.level %> · <%= c.duration_weeks %> weeks · <span class="badge"><%= c.enrollment_status %></span></div>
+        </div>
+        <% }) %>
+        <% } else { %>
+        <p style="color:var(--ink-2);">You are not enrolled in any course yet. <a href="/courses">Explore courses</a>.</p>
+        <% } %>
+      </article>
+
+      <article class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.7rem;">
+          <h3 style="margin:0;">Recent Test Scores</h3>
+          <a href="/student/history" style="font-size:0.85rem; font-weight:700;">Full History</a>
+        </div>
+        <% if (recentAttempts.length) { %>
+        <% recentAttempts.forEach((a) => { %>
+        <div style="padding:0.6rem 0; border-bottom:1px solid var(--line-2); display:flex; justify-content:space-between; align-items:center; gap:0.5rem;">
+          <div>
+            <strong style="font-size:0.93rem;"><%= a.quiz_title %></strong>
+            <div style="font-size:0.8rem; color:var(--ink-3);"><%= a.created_at.slice(0, 10) %></div>
+          </div>
+          <span class="badge <%= a.percentage >= 60 ? 'badge-ok' : 'badge-warn' %>"><%= a.score %>/<%= a.total_questions %> (<%= a.percentage %>%)</span>
+        </div>
+        <% }) %>
+        <% } else { %>
+        <p style="color:var(--ink-2);">No quiz attempts yet. <a href="/assessment">Take the Free Grammar Assessment</a>.</p>
+        <% } %>
+      </article>
+    </div>
+
+    <% if (notifications.length) { %>
+    <article class="card" style="margin-top:1.4rem;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.6rem;">
+        <h3 style="margin:0;">Recent Announcements &amp; Notifications</h3>
+        <a href="/student/notifications" style="font-size:0.85rem; font-weight:700;">View All</a>
+      </div>
+      <% notifications.forEach((n) => { %>
+      <div style="padding:0.55rem 0; border-bottom:1px solid var(--line-2);">
+        <strong><%= n.title %></strong>
+        <p style="margin:0.15rem 0 0; color:var(--ink-2); font-size:0.92rem;"><%= n.message %></p>
+      </div>
+      <% }) %>
+    </article>
+    <% } %>
+  </div>
+</div>
+
+<%- include('../partials/footer') %>

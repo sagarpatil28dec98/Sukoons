@@ -1,0 +1,31 @@
+<aside class="portal-sidebar" aria-label="Admin Portal Navigation">
+  <div style="margin-bottom:0.9rem; padding-bottom:0.8rem; border-bottom:1px solid var(--line-2);">
+    <strong style="display:block;"><%= currentUser.name %></strong>
+    <span class="badge" style="margin-top:0.35rem;"><%= currentUser.role === 'super_admin' ? 'Super Admin' : 'Instructor' %></span>
+  </div>
+  <nav class="portal-nav">
+    <a href="/admin/dashboard" class="<%= activeAdminNav === 'dashboard' ? 'is-active' : '' %>">Overview</a>
+    <a href="/admin/students" class="<%= activeAdminNav === 'students' ? 'is-active' : '' %>">Students &amp; Progress</a>
+    <% if (currentUser.role === 'super_admin') { %>
+    <a href="/admin/instructors" class="<%= activeAdminNav === 'instructors' ? 'is-active' : '' %>">Instructors &amp; Staff</a>
+    <% } %>
+    <a href="/admin/courses" class="<%= activeAdminNav === 'courses' ? 'is-active' : '' %>">Courses</a>
+    <a href="/admin/grammar" class="<%= activeAdminNav === 'grammar' ? 'is-active' : '' %>">Grammar Lessons</a>
+    <a href="/admin/resources" class="<%= activeAdminNav === 'resources' ? 'is-active' : '' %>">PDFs &amp; Materials</a>
+    <a href="/admin/quizzes" class="<%= activeAdminNav === 'quizzes' ? 'is-active' : '' %>">Quizzes &amp; Questions</a>
+    <a href="/admin/results" class="<%= activeAdminNav === 'results' ? 'is-active' : '' %>">Test Results</a>
+    <a href="/admin/bookings" class="<%= activeAdminNav === 'bookings' ? 'is-active' : '' %>">Consultations</a>
+    <a href="/admin/availability" class="<%= activeAdminNav === 'availability' ? 'is-active' : '' %>">Availability Slots</a>
+    <a href="/admin/blog" class="<%= activeAdminNav === 'blog' ? 'is-active' : '' %>">Blog Articles</a>
+    <a href="/admin/testimonials" class="<%= activeAdminNav === 'testimonials' ? 'is-active' : '' %>">Testimonials</a>
+    <a href="/admin/announcements" class="<%= activeAdminNav === 'announcements' ? 'is-active' : '' %>">Announcements</a>
+    <a href="/admin/messages" class="<%= activeAdminNav === 'messages' ? 'is-active' : '' %>">Contact Messages</a>
+    <% if (currentUser.role === 'super_admin') { %>
+    <a href="/admin/settings" class="<%= activeAdminNav === 'settings' ? 'is-active' : '' %>">Website Content</a>
+    <% } %>
+  </nav>
+  <form method="post" action="/logout" style="margin-top:1rem; padding-top:0.8rem; border-top:1px solid var(--line-2);">
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+    <button class="btn btn-ghost btn-sm" type="submit" style="width:100%;">Sign Out</button>
+  </form>
+</aside>

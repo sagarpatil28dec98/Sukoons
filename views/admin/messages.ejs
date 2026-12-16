@@ -1,0 +1,42 @@
+<%- include('../partials/head') %>
+<%- include('../partials/header') %>
+<%- include('../partials/flash') %>
+
+<div class="container portal-shell">
+  <%- include('./sidebar') %>
+
+  <div class="portal-main">
+    <p class="kicker-ink">Admin Portal</p>
+    <h1>Contact Form Inquiries</h1>
+
+    <% if (messages.length) { %>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>From</th><th>Subject &amp; Message</th><th>Status</th><th>Update</th></tr></thead>
+        <tbody>
+          <% messages.forEach((m) => { %>
+          <tr>
+            <td><strong><%= m.name %></strong><br><span style="font-size:0.82rem; color:var(--ink-3);"><%= m.email %><br><%= m.phone %></span></td>
+            <td><strong><%= m.subject %></strong><p style="margin:0.25rem 0 0; font-size:0.9rem; color:var(--ink-2);"><%= m.message %></p></td>
+            <td><span class="badge <%= m.status === 'new' ? 'badge-warn' : 'badge-ok' %>"><%= m.status %></span></td>
+            <td>
+              <form method="post" action="/admin/messages/<%= m.id %>/status" style="display:flex; gap:0.4rem;">
+                <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                <select name="status" style="padding:0.3rem; border-radius:8px; border:1px solid var(--line);">
+                  <% ['new', 'replied', 'archived'].forEach((st) => { %><option value="<%= st %>" <%= m.status === st ? 'selected' : '' %>><%= st %></option><% }) %>
+                </select>
+                <button class="btn btn-ghost btn-sm" type="submit">Save</button>
+              </form>
+            </td>
+          </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+    <% } else { %>
+    <div class="empty-state">No contact messages yet.</div>
+    <% } %>
+  </div>
+</div>
+
+<%- include('../partials/footer') %>

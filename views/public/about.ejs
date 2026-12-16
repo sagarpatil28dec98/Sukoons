@@ -1,0 +1,74 @@
+<%- include('../partials/head') %>
+<%- include('../partials/header') %>
+<%- include('../partials/flash') %>
+
+<section class="page-hero">
+  <div class="container narrow">
+    <p class="kicker-ink">About Find Sukoons</p>
+    <h1>A calm, structured place to master English grammar and spoken fluency</h1>
+    <p class="lede">Find Sukoons is an English learning and communication coaching platform combining structured self-paced grammar lessons with live 1-on-1 audio sessions.</p>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0.5rem;">
+  <div class="container">
+    <div class="grid-2" style="margin-bottom:2rem;">
+      <article class="card">
+        <p class="kicker-ink">Our Mission</p>
+        <h2>Make clear English practical and stress-free</h2>
+        <p style="color:var(--ink-2);">Many learners understand English rules in textbooks yet hesitate when speaking in meetings, interviews, or daily life. Our mission is to bridge passive grammar knowledge and active spoken confidence through plain-language lessons and calm 1-on-1 feedback.</p>
+      </article>
+      <article class="card">
+        <p class="kicker-ink">Our Vision</p>
+        <h2>Confident communication for every learner</h2>
+        <p style="color:var(--ink-2);">Whether you are a college student, job seeker, beginner, or working professional, we aim to provide an encouraging space where you never feel judged for slowing down, asking questions, and trying a sentence again.</p>
+      </article>
+    </div>
+
+    <div class="card" style="margin-bottom:2rem;">
+      <p class="kicker-ink">Teaching Methodology &amp; Learning Philosophy</p>
+      <h2>How we teach</h2>
+      <div class="grid-3" style="margin-top:0.6rem;">
+        <div>
+          <h3>1. Audio-First 1-on-1 Coaching</h3>
+          <p style="color:var(--ink-2); font-size:0.95rem;">Sessions are strictly one-to-one, platonic, educational, and audio-only. Without a camera in the way, attention stays on voice, pacing, grammar accuracy, and active listening.</p>
+        </div>
+        <div>
+          <h3>2. Notice → Correct → Repeat</h3>
+          <p style="color:var(--ink-2); font-size:0.95rem;">When a tense slip or filler word shows up during a call, your coach gently flags it and lets you repeat the cleaner sentence immediately so new speaking habits stick.</p>
+        </div>
+        <div>
+          <h3>3. Structured 18-Topic Grammar</h3>
+          <p style="color:var(--ink-2); font-size:0.95rem;">Our curriculum breaks English into 18 focused topics—each with simple rules, wrong-vs-right comparisons, interactive exercises, and quiz explanations.</p>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <p class="kicker-ink">Coaching &amp; Editorial Team</p>
+      <h2>Academy Profiles</h2>
+      <p class="section-lead">Profiles below reflect active team members registered on the Find Sukoons platform.</p>
+      <div class="grid-2">
+        <% instructors.forEach((inst) => { %>
+        <article class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; margin-bottom:0.5rem;">
+            <h3 style="margin:0;"><%= inst.name %></h3>
+            <span class="badge"><%= inst.role === 'super_admin' ? 'Academy Lead' : 'Communication Coach' %></span>
+          </div>
+          <% if (inst.specialty) { %>
+          <p style="font-size:0.86rem; font-weight:700; color:var(--brand); margin-bottom:0.5rem;">Focus: <%= inst.specialty %></p>
+          <% } %>
+          <p style="color:var(--ink-2); margin-bottom:0;"><%= inst.bio %></p>
+        </article>
+        <% }) %>
+      </div>
+    </div>
+
+    <div style="margin-top:2rem; display:flex; gap:0.75rem; flex-wrap:wrap;">
+      <a class="btn btn-primary" href="/consultation">Book a 1-on-1 Session</a>
+      <a class="btn btn-ghost" href="/english-grammar">Browse 18 Grammar Topics</a>
+    </div>
+  </div>
+</section>
+
+<%- include('../partials/footer') %>

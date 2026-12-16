@@ -1,0 +1,127 @@
+<%- include('../partials/head') %>
+<%- include('../partials/header') %>
+<%- include('../partials/flash') %>
+
+<section class="page-hero">
+  <div class="container narrow">
+    <p class="kicker-ink">1-on-1 Consultation &amp; Coaching Booking</p>
+    <h1>Book your live 1-on-1 audio session</h1>
+    <p class="lede">Select your consultation type, pick an available date and time slot, and share your English goals. You can also reach us directly on WhatsApp.</p>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0.5rem;">
+  <div class="container narrow">
+    <% if (confirmation) { %>
+    <div class="card card-muted" style="margin-bottom:1.8rem; border-color:#B4E2CD;">
+      <p class="kicker-ink">Booking Confirmed</p>
+      <h2 style="margin-bottom:0.5rem;">Reference: <%= confirmation.booking_ref %></h2>
+      <p>Thank you, <strong><%= confirmation.student_name %></strong>! Your <strong><%= confirmation.consultation_type %></strong> is confirmed for <strong><%= confirmation.booking_date %></strong> at <strong><%= confirmation.booking_time %></strong>.</p>
+      <p style="color:var(--ink-2); font-size:0.94rem;">We have recorded your contact details (<strong><%= confirmation.student_email %></strong>, <strong><%= confirmation.student_phone %></strong>). Need to confirm quickly or ask a question before the call?</p>
+      <div style="display:flex; gap:0.75rem; flex-wrap:wrap;">
+        <a class="btn btn-primary" href="/checkout">Proceed to ₹99 Payment</a>
+        <% if (currentUser && currentUser.role === 'student') { %>
+        <a class="btn btn-ghost" href="/student/bookings">View My Bookings</a>
+        <% } %>
+      </div>
+    </div>
+    <% } %>
+
+    <% if (formErrors && formErrors.length) { %>
+    <div class="alert alert-error">
+      <strong>Please check the form:</strong>
+      <ul style="margin:0.4rem 0 0;">
+        <% formErrors.forEach((e) => { %><li><%= e %></li><% }) %>
+      </ul>
+    </div>
+    <% } %>
+
+    <form method="post" action="/consultation" class="card" data-loading>
+      <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+
+      <div class="field">
+        <label for="consultation_type">1. Select Consultation Type</label>
+        <select id="consultation_type" name="consultation_type" required>
+          <% [
+            '30-Minute 1-on-1 Spoken English Coaching',
+            'Free 15-Minute Grammar & Level Consultation',
+            'English Grammar Doubt-Clearing Session',
+            'Interview Preparation & Mock Audio Call',
+            'Business & Workplace Communication Coaching'
+          ].forEach((opt) => { %>
+          <option value="<%= opt %>" <%= formData.consultation_type === opt ? 'selected' : '' %>><%= opt %></option>
+          <% }) %>
+        </select>
+      </div>
+
+      <div class="field">
+        <label>2. Select an Available Date &amp; Time Slot (IST)</label>
+        <% if (slots && slots.length) { %>
+        <div class="slot-grid">
+          <% slots.slice(0, 12).forEach((s, idx) => { %>
+          <label class="slot-card">
+            <input type="radio" name="slot_id" value="<%= s.id %>" <%= (String(formData.slot_id) === String(s.id) || (!formData.slot_id && idx === 0)) ? 'checked' : '' %>>
+            <span><strong><%= s.slot_date %></strong><br><%= s.slot_time %> (<%= s.duration_mins %>m)</span>
+          </label>
+          <% }) %>
+          <label class="slot-card">
+            <input id="slot-custom" type="radio" name="slot_id" value="" <%= formData.slot_id === '' ? 'checked' : '' %>>
+            <span><strong>Request Custom Time</strong><br>Pick another date</span>
+          </label>
+        </div>
+        <% } else { %>
+        <input type="hidden" name="slot_id" value="">
+        <% } %>
+
+        <div id="manual-date-wrap" class="form-grid" style="<%= (slots && slots.length && formData.slot_id !== '') ? 'display:none;' : '' %>">
+          <div class="field">
+            <label for="booking_date">Preferred Date</label>
+            <input id="booking_date" type="date" name="booking_date" min="<%= new Date().toISOString().slice(0, 10) %>" value="<%= formData.booking_date || '' %>">
+          </div>
+          <div class="field">
+            <label for="booking_time">Preferred Time (IST)</label>
+            <select id="booking_time" name="booking_time">
+              <% ['10:00 AM', '11:30 AM', '02:00 PM', '04:00 PM', '06:00 PM', '07:30 PM'].forEach((tm) => { %>
+              <option value="<%= tm %>" <%= formData.booking_time === tm ? 'selected' : '' %>><%= tm %></option>
+              <% }) %>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-grid">
+        <div class="field">
+          <label for="student_name">3. Your Full Name</label>
+          <input id="student_name" type="text" name="student_name" required value="<%= formData.student_name || '' %>" placeholder="e.g. Ananya Sharma">
+        </div>
+        <div class="field">
+          <label for="student_email">Email Address</label>
+          <input id="student_email" type="email" name="student_email" required value="<%= formData.student_email || '' %>" placeholder="you@example.com">
+        </div>
+        <div class="field">
+          <label for="student_phone">Phone / WhatsApp Number</label>
+          <input id="student_phone" type="tel" name="student_phone" required value="<%= formData.student_phone || '' %>" placeholder="+91 98XXXXXXXX">
+        </div>
+        <div class="field">
+          <label for="english_level">Current Comfort Level</label>
+          <select id="english_level" name="english_level">
+            <% ['Beginner', 'Intermediate', 'Advanced'].forEach((lvl) => { %>
+            <option value="<%= lvl %>" <%= formData.english_level === lvl ? 'selected' : '' %>><%= lvl %></option>
+            <% }) %>
+          </select>
+        </div>
+        <div class="field field-full">
+          <label for="goals">What would you like to practice in this session? (Optional)</label>
+          <textarea id="goals" name="goals" placeholder="e.g. Self-introduction for interviews, speaking without filler words, tenses..."><%= formData.goals || '' %></textarea>
+        </div>
+      </div>
+
+      <div style="display:flex; gap:0.75rem; flex-wrap:wrap; align-items:center;">
+        <button class="btn btn-primary" type="submit">Confirm Consultation Booking</button>
+        <a class="btn btn-ghost" href="/checkout">Pay ₹99 Trial Fee</a>
+      </div>
+    </form>
+  </div>
+</section>
+
+<%- include('../partials/footer') %>

@@ -1,0 +1,45 @@
+<%- include('../partials/head') %>
+<%- include('../partials/header') %>
+<%- include('../partials/flash') %>
+
+<section class="page-hero">
+  <div class="container">
+    <p class="kicker-ink">Free Learning Resources</p>
+    <h1>Downloadable grammar notes, vocabulary lists, and worksheets</h1>
+    <p class="lede">Keep structured quick-reference PDFs on your phone or laptop so you can review rules and daily sentences anytime.</p>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0.5rem;">
+  <div class="container">
+    <div class="filter-pills">
+      <a class="pill <%= categoryFilter === 'All' ? 'is-active' : '' %>" href="/resources">All</a>
+      <% categories.forEach((cat) => { %>
+      <a class="pill <%= categoryFilter === cat ? 'is-active' : '' %>" href="/resources?category=<%= encodeURIComponent(cat) %>"><%= cat %></a>
+      <% }) %>
+    </div>
+
+    <% if (resources.length) { %>
+    <div class="grid-2">
+      <% resources.forEach((r) => { %>
+      <article class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; margin-bottom:0.55rem;">
+          <span class="badge"><%= r.category %></span>
+          <span style="font-size:0.82rem; color:var(--ink-3); font-weight:600;"><%= r.level %> · <%= r.sizeLabel %></span>
+        </div>
+        <h3><%= r.title %></h3>
+        <p style="color:var(--ink-2); font-size:0.94rem;"><%= r.description %></p>
+        <div class="card-footer">
+          <a class="btn btn-primary btn-sm" href="/resources/<%= r.id %>/download">Download PDF</a>
+          <span style="font-size:0.82rem; color:var(--ink-3);"><%= r.download_count %> downloads</span>
+        </div>
+      </article>
+      <% }) %>
+    </div>
+    <% } else { %>
+    <div class="empty-state">No resources found in this category yet.</div>
+    <% } %>
+  </div>
+</section>
+
+<%- include('../partials/footer') %>

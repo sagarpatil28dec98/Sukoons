@@ -1,0 +1,44 @@
+<%- include('../partials/head') %>
+<%- include('../partials/header') %>
+<%- include('../partials/flash') %>
+
+<div class="container portal-shell">
+  <%- include('./sidebar') %>
+
+  <div class="portal-main">
+    <p class="kicker-ink">Student Portal</p>
+    <h1>Quiz &amp; Test History</h1>
+    <% if (attempts.length) { %>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Date</th>
+            <th>Quiz / Assessment</th>
+            <th>Score</th>
+            <th>Level</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% attempts.forEach((a) => { %>
+          <tr>
+            <td><%= a.created_at.slice(0, 10) %></td>
+            <td><strong><%= a.quiz_title %></strong></td>
+            <td><span class="badge <%= a.percentage >= 60 ? 'badge-ok' : 'badge-warn' %>"><%= a.score %> / <%= a.total_questions %> (<%= a.percentage %>%)</span></td>
+            <td><%= a.recommended_level || '—' %></td>
+            <td><a class="btn btn-ghost btn-sm" href="/practice/<%= a.quiz_slug %>">Retake</a></td>
+          </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+    <% } else { %>
+    <div class="empty-state">
+      No quiz attempts recorded yet. <a href="/assessment">Take the Free Grammar Assessment</a> or explore <a href="/practice">Practice Quizzes</a>.
+    </div>
+    <% } %>
+  </div>
+</div>
+
+<%- include('../partials/footer') %>

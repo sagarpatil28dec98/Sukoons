@@ -1,0 +1,93 @@
+<%- include('../partials/head') %>
+<%- include('../partials/header') %>
+<%- include('../partials/flash') %>
+
+<section class="page-hero">
+  <div class="container">
+    <p class="kicker-ink">Contact Find Sukoons</p>
+    <h1>Get in touch with our coaching team</h1>
+    <p class="lede">Have questions about courses, 1-on-1 audio sessions, or your learning level? Send us a message below or connect via phone, email, or WhatsApp.</p>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0.5rem;">
+  <div class="container">
+    <div class="contact-block">
+      <div class="contact-intro">
+        <h2>Direct Channels &amp; Business Info</h2>
+        <p style="color:rgba(255,255,255,0.88);">Reach us on any of the channels below, or submit the inquiry form.</p>
+        <ul class="contact-list">
+          <li>
+            <a href="tel:<%= (settings.contact_phone || '+91 9274057203').replace(/\s+/g, '') %>">
+              <small>Phone</small>
+              <strong><%= settings.contact_phone || '+91 9274057203' %></strong>
+            </a>
+          </li>
+          <li>
+            <a href="mailto:<%= settings.contact_email_primary || 'info@findsukoon.com' %>">
+              <small>Primary Email</small>
+              <strong><%= settings.contact_email_primary || 'info@findsukoon.com' %></strong>
+            </a>
+          </li>
+          <li>
+            <a href="mailto:<%= settings.contact_email_secondary || 'tryfindsukoon@gmail.com' %>">
+              <small>Alternate Email</small>
+              <strong><%= settings.contact_email_secondary || 'tryfindsukoon@gmail.com' %></strong>
+            </a>
+          </li>
+          <li>
+            <small>Coaching Hours</small>
+            <strong><%= settings.business_hours || 'Monday – Saturday, 9:00 AM – 8:00 PM IST' %></strong>
+          </li>
+          <li>
+            <small>Delivery Mode</small>
+            <strong><%= settings.business_mode || 'Online 1-on-1 Audio Sessions & Grammar Portal' %></strong>
+          </li>
+        </ul>
+      </div>
+
+      <div class="contact-form-pane">
+        <h2>Send an Inquiry</h2>
+        <% if (formErrors && formErrors.length) { %>
+        <div class="alert alert-error">
+          <ul style="margin:0;">
+            <% formErrors.forEach((e) => { %><li><%= e %></li><% }) %>
+          </ul>
+        </div>
+        <% } %>
+
+        <form method="post" action="/contact" data-loading>
+          <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+          <div class="form-grid">
+            <div class="field">
+              <label for="c_name">Full Name</label>
+              <input id="c_name" type="text" name="name" required value="<%= formData.name || '' %>" placeholder="Your name">
+            </div>
+            <div class="field">
+              <label for="c_email">Email Address</label>
+              <input id="c_email" type="email" name="email" required value="<%= formData.email || '' %>" placeholder="you@example.com">
+            </div>
+            <div class="field">
+              <label for="c_phone">Phone / WhatsApp (Optional)</label>
+              <input id="c_phone" type="tel" name="phone" value="<%= formData.phone || '' %>" placeholder="+91 98XXXXXXXX">
+            </div>
+            <div class="field">
+              <label for="c_subject">Subject</label>
+              <input id="c_subject" type="text" name="subject" required value="<%= formData.subject || '' %>" placeholder="Course inquiry, coaching, feedback...">
+            </div>
+            <div class="field field-full">
+              <label for="c_message">Message</label>
+              <textarea id="c_message" name="message" required placeholder="Tell us what you are looking to learn or improve..."><%= formData.message || '' %></textarea>
+            </div>
+          </div>
+          <div style="display:flex; gap:0.75rem; flex-wrap:wrap; align-items:center;">
+            <button class="btn btn-primary" type="submit">Send Message</button>
+            <a class="btn btn-ghost" href="/consultation">Book a Session Instead</a>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<%- include('../partials/footer') %>

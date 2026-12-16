@@ -1,0 +1,57 @@
+<%- include('../partials/head') %>
+<%- include('../partials/header') %>
+<%- include('../partials/flash') %>
+
+<div class="container portal-shell">
+  <%- include('./sidebar') %>
+
+  <div class="portal-main">
+    <p class="kicker-ink">Structured Curriculum</p>
+    <h1>My 18 Grammar Lessons</h1>
+    <p class="section-lead">Open any topic to read rules, examples, practice exercises, and take the quiz. Mark lessons complete as you master them.</p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Topic</th>
+            <th>Level</th>
+            <th>Status</th>
+            <th>Last Quiz</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% topics.forEach((t) => { const p = progressMap[t.id]; %>
+          <tr>
+            <td><strong><%= t.topic_number %></strong></td>
+            <td><a href="/english-grammar/<%= t.slug %>" style="font-weight:700; text-decoration:none;"><%= t.title %></a></td>
+            <td><span class="badge"><%= t.level %></span></td>
+            <td>
+              <% if (p && p.status === 'completed') { %>
+                <span class="badge badge-ok">Completed</span>
+              <% } else if (p) { %>
+                <span class="badge badge-warn">In Progress</span>
+              <% } else { %>
+                <span class="badge" style="background:#fff;">Pending</span>
+              <% } %>
+            </td>
+            <td><%= (p && p.last_score !== null) ? p.last_score + '%' : '—' %></td>
+            <td style="display:flex; gap:0.4rem; flex-wrap:wrap;">
+              <a class="btn btn-ghost btn-sm" href="/english-grammar/<%= t.slug %>">Open</a>
+              <form method="post" action="/student/lessons/<%= t.id %>/complete" style="display:inline;">
+                <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                <input type="hidden" name="status" value="<%= (p && p.status === 'completed') ? 'in_progress' : 'completed' %>">
+                <button class="btn btn-primary btn-sm" type="submit"><%= (p && p.status === 'completed') ? 'Undo' : 'Complete' %></button>
+              </form>
+            </td>
+          </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<%- include('../partials/footer') %>

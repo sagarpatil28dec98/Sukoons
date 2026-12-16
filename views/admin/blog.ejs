@@ -1,0 +1,56 @@
+<%- include('../partials/head') %>
+<%- include('../partials/header') %>
+<%- include('../partials/flash') %>
+
+<div class="container portal-shell">
+  <%- include('./sidebar') %>
+
+  <div class="portal-main">
+    <p class="kicker-ink">Admin Portal</p>
+    <h1>Manage Blog Articles</h1>
+
+    <form method="post" action="/admin/blog" class="card" style="margin-bottom:1.5rem;">
+      <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+      <% if (editPost) { %><input type="hidden" name="id" value="<%= editPost.id %>"><% } %>
+      <h2><%= editPost ? 'Edit Article' : 'Publish New Article' %></h2>
+      <div class="form-grid">
+        <div class="field"><label for="b_title">Title</label><input id="b_title" type="text" name="title" required value="<%= editPost ? editPost.title : '' %>"></div>
+        <div class="field"><label for="b_slug">URL Slug (auto if blank)</label><input id="b_slug" type="text" name="slug" value="<%= editPost ? editPost.slug : '' %>"></div>
+        <div class="field"><label for="b_cat">Category</label><input id="b_cat" type="text" name="category" value="<%= editPost ? editPost.category : 'Grammar Tips' %>" required></div>
+        <div class="field"><label for="b_rt">Read Time</label><input id="b_rt" type="text" name="read_time" value="<%= editPost ? editPost.read_time : '4 Mins' %>"></div>
+        <div class="field"><label for="b_pub">Status</label><select id="b_pub" name="is_published"><option value="1" <%= !editPost || editPost.is_published ? 'selected' : '' %>>Published</option><option value="0" <%= editPost && !editPost.is_published ? 'selected' : '' %>>Draft</option></select></div>
+        <div class="field field-full"><label for="b_ex">Excerpt / Meta Description</label><input id="b_ex" type="text" name="excerpt" required value="<%= editPost ? editPost.excerpt : '' %>"></div>
+        <div class="field field-full"><label for="b_con">Article HTML Body</label><textarea id="b_con" name="content" required style="min-height:170px;"><%= editPost ? editPost.content : '' %></textarea></div>
+      </div>
+      <div style="display:flex; gap:0.6rem;">
+        <button class="btn btn-primary" type="submit"><%= editPost ? 'Update Article' : 'Publish Article' %></button>
+        <% if (editPost) { %><a class="btn btn-ghost" href="/admin/blog">Cancel</a><% } %>
+      </div>
+    </form>
+
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Title</th><th>Category</th><th>Published</th><th>Status</th><th>Action</th></tr></thead>
+        <tbody>
+          <% posts.forEach((p) => { %>
+          <tr>
+            <td><a href="/blog/<%= p.slug %>" target="_blank" style="font-weight:700;"><%= p.title %></a></td>
+            <td><span class="badge"><%= p.category %></span></td>
+            <td><%= p.published_at %></td>
+            <td><span class="badge <%= p.is_published ? 'badge-ok' : 'badge-warn' %>"><%= p.is_published ? 'Published' : 'Draft' %></span></td>
+            <td style="display:flex; gap:0.4rem;">
+              <a class="btn btn-ghost btn-sm" href="/admin/blog?edit=<%= p.id %>">Edit</a>
+              <form method="post" action="/admin/blog/<%= p.id %>/delete">
+                <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                <button class="btn btn-danger btn-sm" type="submit">Delete</button>
+              </form>
+            </td>
+          </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<%- include('../partials/footer') %>

@@ -1,0 +1,46 @@
+<%- include('../partials/head') %>
+<%- include('../partials/header') %>
+<%- include('../partials/flash') %>
+
+<section class="page-hero">
+  <div class="container">
+    <p class="kicker-ink">Structured English Grammar Curriculum</p>
+    <h1>Master all 18 essential English grammar topics</h1>
+    <p class="lede">Every topic includes a beginner-friendly explanation, clear rules, real examples, incorrect vs. correct comparisons, interactive practice, and a self-check quiz.</p>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0.5rem;">
+  <div class="container">
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem; margin-bottom:1.2rem;">
+      <div class="filter-pills" style="margin-bottom:0;">
+        <% ['All', 'Beginner', 'Intermediate', 'Advanced'].forEach((lvl) => { %>
+        <a class="pill <%= levelFilter === lvl ? 'is-active' : '' %>" href="/english-grammar<%= lvl === 'All' ? '' : '?level=' + lvl %>"><%= lvl %></a>
+        <% }) %>
+      </div>
+      <a class="btn btn-primary btn-sm" href="/assessment">Take Free Level Assessment</a>
+    </div>
+
+    <div class="grid-3">
+      <% topics.forEach((t) => { const prog = progressMap[t.id]; %>
+      <article class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; margin-bottom:0.65rem;">
+          <span class="badge">Topic <%= t.topic_number %> · <%= t.level %></span>
+          <% if (prog && prog.status === 'completed') { %>
+            <span class="badge badge-ok">Completed<% if (prog.last_score !== null) { %> (<%= prog.last_score %>%)<% } %></span>
+          <% } else if (prog) { %>
+            <span class="badge badge-warn">In Progress</span>
+          <% } %>
+        </div>
+        <h3><a href="/english-grammar/<%= t.slug %>" style="text-decoration:none; color:inherit;"><%= t.title %></a></h3>
+        <p style="color:var(--ink-2); font-size:0.94rem;"><%= t.summary %></p>
+        <div class="card-footer">
+          <a class="btn btn-ghost btn-sm" href="/english-grammar/<%= t.slug %>">Open Lesson &amp; Quiz →</a>
+        </div>
+      </article>
+      <% }) %>
+    </div>
+  </div>
+</section>
+
+<%- include('../partials/footer') %>

@@ -1,0 +1,45 @@
+<%- include('../partials/head') %>
+<%- include('../partials/header') %>
+<%- include('../partials/flash') %>
+
+<div class="container portal-shell">
+  <%- include('./sidebar') %>
+
+  <div class="portal-main">
+    <p class="kicker-ink"><a href="/admin/quizzes" style="text-decoration:none; color:inherit;">← All Quizzes</a></p>
+    <h1>Questions for: <%= quiz.title %></h1>
+
+    <form method="post" action="/admin/quizzes/<%= quiz.id %>/questions" class="card" style="margin-bottom:1.5rem;">
+      <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+      <h2>Add Question</h2>
+      <div class="form-grid">
+        <div class="field"><label for="qq_type">Type</label><select id="qq_type" name="question_type"><option value="mcq">Multiple Choice (MCQ)</option><option value="fill_blank">Fill in the Blank</option><option value="correction">Sentence Correction</option></select></div>
+        <div class="field"><label for="qq_ans">Exact Correct Answer (must match one option below)</label><input id="qq_ans" type="text" name="correct_answer" required></div>
+        <div class="field field-full"><label for="qq_prompt">Question Prompt</label><input id="qq_prompt" type="text" name="prompt" required></div>
+        <div class="field"><label for="qq_opts">Answer Options (one per line, min 2)</label><textarea id="qq_opts" name="options_lines" required></textarea></div>
+        <div class="field"><label for="qq_exp">Explanation</label><textarea id="qq_exp" name="explanation" required></textarea></div>
+      </div>
+      <button class="btn btn-primary" type="submit">Add Question</button>
+    </form>
+
+    <% questions.forEach((q, idx) => { %>
+    <article class="card" style="margin-bottom:0.85rem;">
+      <div style="display:flex; justify-content:space-between; gap:0.5rem;">
+        <strong><%= idx + 1 %>. <%= q.prompt %></strong>
+        <form method="post" action="/admin/questions/<%= q.id %>/delete">
+          <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+          <button class="btn btn-danger btn-sm" type="submit">Delete</button>
+        </form>
+      </div>
+      <ul style="margin:0.5rem 0; font-size:0.92rem;">
+        <% q.options.forEach((o) => { %>
+        <li><%= o %> <% if (o === q.correct_answer) { %><span class="badge badge-ok">Correct</span><% } %></li>
+        <% }) %>
+      </ul>
+      <p style="margin:0; font-size:0.88rem; color:var(--ink-2);"><strong>Explanation:</strong> <%= q.explanation %></p>
+    </article>
+    <% }) %>
+  </div>
+</div>
+
+<%- include('../partials/footer') %>

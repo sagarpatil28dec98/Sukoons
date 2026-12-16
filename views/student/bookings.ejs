@@ -1,0 +1,61 @@
+<%- include('../partials/head') %>
+<%- include('../partials/header') %>
+<%- include('../partials/flash') %>
+
+<div class="container portal-shell">
+  <%- include('./sidebar') %>
+
+  <div class="portal-main">
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem; margin-bottom:1.2rem;">
+      <div>
+        <p class="kicker-ink">Student Portal</p>
+        <h1 style="margin:0;">Consultation Booking History</h1>
+      </div>
+      <a class="btn btn-primary btn-sm" href="/consultation">+ Book New Session</a>
+    </div>
+
+    <% if (bookings.length) { %>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Reference</th>
+            <th>Session Type</th>
+            <th>Date &amp; Time</th>
+            <th>Status</th>
+            <th>Coach Notes</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% bookings.forEach((b) => { %>
+          <tr>
+            <td><strong><%= b.booking_ref %></strong></td>
+            <td><%= b.consultation_type %></td>
+            <td><%= b.booking_date %><br><span style="color:var(--ink-3); font-size:0.84rem;"><%= b.booking_time %></span></td>
+            <td>
+              <span class="badge <%= b.status === 'confirmed' || b.status === 'completed' ? 'badge-ok' : (b.status === 'cancelled' ? 'badge-danger' : 'badge-warn') %>">
+                <%= b.status %>
+              </span>
+            </td>
+            <td style="font-size:0.88rem; color:var(--ink-2);"><%= b.coach_notes || '—' %></td>
+            <td>
+              <% if (b.status === 'pending' || b.status === 'confirmed') { %>
+              <form method="post" action="/student/bookings/<%= b.id %>/cancel">
+                <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                <button class="btn btn-danger btn-sm" type="submit">Cancel</button>
+              </form>
+              <% } else { %>—<% } %>
+            </td>
+          </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+    <% } else { %>
+    <div class="empty-state">No consultations booked yet. <a href="/consultation">Book a 1-on-1 audio session</a>.</div>
+    <% } %>
+  </div>
+</div>
+
+<%- include('../partials/footer') %>

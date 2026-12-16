@@ -1,0 +1,66 @@
+<%- include('../partials/head') %>
+<%- include('../partials/header') %>
+<%- include('../partials/flash') %>
+
+<section class="page-hero">
+  <div class="container narrow">
+    <p class="kicker-ink"><a href="/practice" style="text-decoration:none; color:inherit;">← Practice &amp; Tests</a> · <%= quiz.level %></p>
+    <h1><%= quiz.title %></h1>
+    <p class="lede"><%= quiz.description %></p>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0.5rem;">
+  <div class="container narrow">
+    <% if (quiz.passage_text) { %>
+    <article class="card card-muted" style="margin-bottom:1.4rem;">
+      <p class="kicker-ink">Reading Passage</p>
+      <p style="margin-bottom:0; font-size:1.02rem;"><%= quiz.passage_text %></p>
+    </article>
+    <% } %>
+
+    <% if (result) { %>
+    <div class="alert <%= result.percentage >= 60 ? 'alert-success' : 'alert-info' %>">
+      Score: <strong><%= result.score %> / <%= result.total %> (<%= result.percentage %>%)</strong>
+      <% if (currentUser) { %> · Saved to <a href="/student/history">My Quiz History</a><% } %>
+    </div>
+
+    <% result.breakdown.forEach((b, idx) => { %>
+    <div class="quiz-question" style="border-color:<%= b.isCorrect ? '#B4E2CD' : '#ECC5BF' %>;">
+      <p style="font-weight:700; margin-bottom:0.35rem;"><%= idx + 1 %>. <%= b.prompt %></p>
+      <p style="margin-bottom:0.25rem;">
+        Your answer: <strong><%= b.selected || '(No answer)' %></strong> ·
+        Correct answer: <strong><%= b.correctAnswer %></strong>
+      </p>
+      <p style="margin-bottom:0; color:var(--ink-2); font-size:0.93rem;"><%= b.explanation %></p>
+    </div>
+    <% }) %>
+
+    <div style="display:flex; gap:0.75rem; flex-wrap:wrap; margin-top:1.2rem;">
+      <a class="btn btn-primary" href="/practice/<%= quiz.slug %>">Retake Quiz</a>
+      <a class="btn btn-ghost" href="/practice">Back to All Quizzes</a>
+    </div>
+    <% } else { %>
+    <form method="post" action="/practice/<%= quiz.slug %>" data-loading>
+      <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+      <% questions.forEach((q, idx) => { %>
+      <div class="quiz-question">
+        <p style="font-weight:700; margin-bottom:0.4rem;">
+          <span class="badge" style="margin-right:0.4rem;"><%= q.question_type.replace('_', ' ') %></span>
+          <%= idx + 1 %>. <%= q.prompt %>
+        </p>
+        <% q.options.forEach((opt) => { %>
+        <label class="quiz-option">
+          <input type="radio" name="q_<%= q.id %>" value="<%= opt %>" required>
+          <span><%= opt %></span>
+        </label>
+        <% }) %>
+      </div>
+      <% }) %>
+      <button class="btn btn-primary" type="submit">Submit Test &amp; See Explanations</button>
+    </form>
+    <% } %>
+  </div>
+</section>
+
+<%- include('../partials/footer') %>

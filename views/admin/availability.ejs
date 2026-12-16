@@ -1,0 +1,49 @@
+<%- include('../partials/head') %>
+<%- include('../partials/header') %>
+<%- include('../partials/flash') %>
+
+<div class="container portal-shell">
+  <%- include('./sidebar') %>
+
+  <div class="portal-main">
+    <p class="kicker-ink">Admin Portal</p>
+    <h1>Manage Coaching Availability Slots</h1>
+
+    <form method="post" action="/admin/availability" class="card" style="margin-bottom:1.5rem;">
+      <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+      <h2>Add Availability Slot</h2>
+      <div class="form-grid">
+        <div class="field"><label for="a_date">Date</label><input id="a_date" type="date" name="slot_date" min="<%= new Date().toISOString().slice(0, 10) %>" required></div>
+        <div class="field"><label for="a_time">Time (IST)</label><input id="a_time" type="text" name="slot_time" placeholder="e.g. 05:30 PM" required></div>
+        <div class="field"><label for="a_dur">Duration (Mins)</label><input id="a_dur" type="number" name="duration_mins" value="30" min="15"></div>
+        <div class="field"><label for="a_inst">Coach</label><select id="a_inst" name="instructor_id"><% instructors.forEach((i) => { %><option value="<%= i.id %>"><%= i.name %></option><% }) %></select></div>
+      </div>
+      <button class="btn btn-primary" type="submit">Add Slot</button>
+    </form>
+
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Date</th><th>Time</th><th>Duration</th><th>Coach</th><th>Status</th><th>Action</th></tr></thead>
+        <tbody>
+          <% slots.forEach((s) => { %>
+          <tr>
+            <td><strong><%= s.slot_date %></strong></td>
+            <td><%= s.slot_time %></td>
+            <td><%= s.duration_mins %> min</td>
+            <td><%= s.instructor_name || 'Find Sukoons Coach' %></td>
+            <td><span class="badge <%= s.is_available ? 'badge-ok' : 'badge-warn' %>"><%= s.is_available ? 'Open' : 'Booked' %></span></td>
+            <td>
+              <form method="post" action="/admin/availability/<%= s.id %>/delete">
+                <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                <button class="btn btn-danger btn-sm" type="submit">Remove</button>
+              </form>
+            </td>
+          </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<%- include('../partials/footer') %>

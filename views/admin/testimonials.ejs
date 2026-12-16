@@ -1,0 +1,53 @@
+<%- include('../partials/head') %>
+<%- include('../partials/header') %>
+<%- include('../partials/flash') %>
+
+<div class="container portal-shell">
+  <%- include('./sidebar') %>
+
+  <div class="portal-main">
+    <p class="kicker-ink">Admin Portal</p>
+    <h1>Manage Genuine Student Testimonials</h1>
+    <p class="section-lead">Only add verified feedback shared by real learners after sessions.</p>
+
+    <form method="post" action="/admin/testimonials" class="card" style="margin-bottom:1.5rem;">
+      <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+      <h2>Add Verified Testimonial</h2>
+      <div class="form-grid">
+        <div class="field"><label for="t_name">Student Name</label><input id="t_name" type="text" name="student_name" required></div>
+        <div class="field"><label for="t_role">Role or City</label><input id="t_role" type="text" name="role_or_city" placeholder="e.g. Product Analyst, Pune"></div>
+        <div class="field"><label for="t_course">Program / Session</label><input id="t_course" type="text" name="course_taken" placeholder="e.g. Spoken English 1-on-1"></div>
+        <div class="field"><label for="t_rate">Rating</label><select id="t_rate" name="rating"><option value="5">5 / 5</option><option value="4">4 / 5</option><option value="3">3 / 5</option></select></div>
+        <div class="field field-full"><label for="t_quote">Verified Quote</label><textarea id="t_quote" name="quote" required></textarea></div>
+      </div>
+      <input type="hidden" name="is_verified" value="1">
+      <input type="hidden" name="is_published" value="1">
+      <button class="btn btn-primary" type="submit">Publish Verified Testimonial</button>
+    </form>
+
+    <% if (testimonials.length) { %>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Student</th><th>Quote</th><th>Status</th><th>Action</th></tr></thead>
+        <tbody>
+          <% testimonials.forEach((t) => { %>
+          <tr>
+            <td><strong><%= t.student_name %></strong><br><span style="font-size:0.82rem; color:var(--ink-3);"><%= t.role_or_city %></span></td>
+            <td>"<%= t.quote %>"</td>
+            <td><span class="badge <%= t.is_published ? 'badge-ok' : 'badge-warn' %>"><%= t.is_published ? 'Published' : 'Hidden' %></span></td>
+            <td style="display:flex; gap:0.4rem;">
+              <form method="post" action="/admin/testimonials/<%= t.id %>/toggle"><input type="hidden" name="_csrf" value="<%= csrfToken %>"><button class="btn btn-ghost btn-sm" type="submit"><%= t.is_published ? 'Hide' : 'Publish' %></button></form>
+              <form method="post" action="/admin/testimonials/<%= t.id %>/delete"><input type="hidden" name="_csrf" value="<%= csrfToken %>"><button class="btn btn-danger btn-sm" type="submit">Delete</button></form>
+            </td>
+          </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+    <% } else { %>
+    <div class="empty-state">No testimonials added yet.</div>
+    <% } %>
+  </div>
+</div>
+
+<%- include('../partials/footer') %>

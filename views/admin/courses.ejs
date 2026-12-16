@@ -1,0 +1,60 @@
+<%- include('../partials/head') %>
+<%- include('../partials/header') %>
+<%- include('../partials/flash') %>
+
+<div class="container portal-shell">
+  <%- include('./sidebar') %>
+
+  <div class="portal-main">
+    <p class="kicker-ink">Admin Portal</p>
+    <h1>Create &amp; Update Courses</h1>
+
+    <form method="post" action="/admin/courses" class="card" style="margin-bottom:1.5rem;">
+      <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+      <h2>Add / Edit Course</h2>
+      <div class="form-grid">
+        <div class="field"><label for="c_id">Update Existing ID (leave blank for new)</label><input id="c_id" type="number" name="id" placeholder="Optional ID"></div>
+        <div class="field"><label for="c_title">Course Title</label><input id="c_title" type="text" name="title" required></div>
+        <div class="field"><label for="c_slug">URL Slug (auto if blank)</label><input id="c_slug" type="text" name="slug" placeholder="e.g. pronunciation-bootcamp"></div>
+        <div class="field"><label for="c_cat">Category</label><input id="c_cat" type="text" name="category" value="Spoken English"></div>
+        <div class="field"><label for="c_lvl">Level</label><select id="c_lvl" name="level"><option>Beginner</option><option>Intermediate</option><option>Advanced</option><option>All Levels</option></select></div>
+        <div class="field"><label for="c_dur">Duration (Weeks)</label><input id="c_dur" type="number" name="duration_weeks" value="4" min="1"></div>
+        <div class="field"><label for="c_sess">1-on-1 Sessions Count</label><input id="c_sess" type="number" name="sessions_count" value="8" min="1"></div>
+        <div class="field"><label for="c_pub">Published</label><select id="c_pub" name="is_published"><option value="1">Published</option><option value="0">Draft</option></select></div>
+        <div class="field field-full"><label for="c_sum">Short Summary</label><input id="c_sum" type="text" name="summary" required></div>
+        <div class="field field-full"><label for="c_desc">Full Description</label><textarea id="c_desc" name="description"></textarea></div>
+        <div class="field"><label for="c_syl">Syllabus Modules (one per line)</label><textarea id="c_syl" name="syllabus_lines"></textarea></div>
+        <div class="field"><label for="c_out">Learning Outcomes (one per line)</label><textarea id="c_out" name="outcomes_lines"></textarea></div>
+      </div>
+      <button class="btn btn-primary" type="submit">Save Course</button>
+    </form>
+
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>ID</th><th>Title</th><th>Level</th><th>Duration</th><th>Enrolled</th><th>Status</th><th>Action</th></tr></thead>
+        <tbody>
+          <% courses.forEach((c) => { %>
+          <tr>
+            <td><%= c.id %></td>
+            <td><strong><%= c.title %></strong><br><span style="font-size:0.82rem; color:var(--ink-3);">/courses/<%= c.slug %></span></td>
+            <td><span class="badge"><%= c.level %></span></td>
+            <td><%= c.duration_weeks %>w · <%= c.sessions_count %> calls</td>
+            <td><%= c.enrolled_count %></td>
+            <td><span class="badge <%= c.is_published ? 'badge-ok' : 'badge-warn' %>"><%= c.is_published ? 'Published' : 'Draft' %></span></td>
+            <td>
+              <% if (currentUser.role === 'super_admin') { %>
+              <form method="post" action="/admin/courses/<%= c.id %>/delete">
+                <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                <button class="btn btn-danger btn-sm" type="submit">Delete</button>
+              </form>
+              <% } else { %>—<% } %>
+            </td>
+          </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<%- include('../partials/footer') %>

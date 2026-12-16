@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= seo.title %></title>
+  <meta name="description" content="<%= seo.description %>">
+  <meta name="theme-color" content="#F6FAF8">
+  <% if (seo.noindex) { %><meta name="robots" content="noindex, nofollow"><% } %>
+  <link rel="canonical" href="<%= seo.canonicalUrl %>">
+  <meta property="og:type" content="<%= seo.ogType || 'website' %>">
+  <meta property="og:site_name" content="<%= settings.site_name || 'Find Sukoons' %>">
+  <meta property="og:title" content="<%= seo.title %>">
+  <meta property="og:description" content="<%= seo.description %>">
+  <meta property="og:url" content="<%= seo.canonicalUrl %>">
+  <meta property="og:image" content="<%= seo.ogImage %>">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="<%= seo.title %>">
+  <meta name="twitter:description" content="<%= seo.description %>">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,700;1,800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+ tailwind.config = {
+ darkMode: "class",
+ theme: {
+ extend: {
+ "colors": {
+ "on-surface-variant": "#3e4943",
+ "on-background": "#0e1f18",
+ "surface-container-low": "#e4f8ed",
+ "secondary-container": "#a8eed1",
+ "inverse-on-surface": "#e1f6ea",
+ "secondary": "#236a53",
+ "tertiary-fixed-dim": "#ffb77d",
+ "on-secondary-fixed": "#002116",
+ "primary-fixed-dim": "#7ed8b0",
+ "background": "#eafef2",
+ "secondary-fixed": "#abf1d4",
+ "surface": "#eafef2",
+ "secondary-fixed-dim": "#8fd5b8",
+ "surface-container": "#def3e7",
+ "primary": "#005f43",
+ "on-surface": "#0e1f18",
+ "on-secondary-fixed-variant": "#00513c",
+ "on-primary-container": "#aaffd6",
+ "on-error-container": "#93000a",
+ "surface-dim": "#cbdfd3",
+ "outline": "#6e7a73",
+ "on-tertiary": "#ffffff",
+ "surface-variant": "#d3e7dc",
+ "inverse-surface": "#23342c",
+ "inverse-primary": "#7ed8b0",
+ "tertiary-container": "#a45800",
+ "surface-bright": "#eafef2",
+ "on-secondary": "#ffffff",
+ "surface-tint": "#006c4c",
+ "surface-container-lowest": "#ffffff",
+ "on-tertiary-container": "#ffeadd",
+ "tertiary-fixed": "#ffdcc3",
+ "surface-container-high": "#d9ede1",
+ "error-container": "#ffdad6",
+ "on-primary-fixed-variant": "#005139",
+ "primary-fixed": "#9af5cb",
+ "error": "#ba1a1a",
+ "outline-variant": "#bec9c1",
+ "on-tertiary-fixed-variant": "#6e3900",
+ "on-tertiary-fixed": "#2f1500",
+ "primary-container": "#147a58",
+ "surface-container-highest": "#d3e7dc",
+ "tertiary": "#814400",
+ "on-primary-fixed": "#002115",
+ "on-error": "#ffffff",
+ "on-secondary-container": "#286e57",
+ "on-primary": "#ffffff"
+ },
+ "borderRadius": {
+ "DEFAULT": "0.25rem",
+ "lg": "0.5rem",
+ "xl": "0.75rem",
+ "full": "9999px"
+ },
+ "spacing": {
+ "space-sm": "0.5rem",
+ "margin": "2rem",
+ "space-xl": "2.5rem",
+ "space-lg": "1.5rem",
+ "space-xs": "0.25rem",
+ "gutter": "1.5rem",
+ "space-md": "1rem"
+ },
+ "fontFamily": {
+ "label-lg": ["Plus Jakarta Sans"],
+ "headline-sm": ["Plus Jakarta Sans"],
+ "label-sm": ["Plus Jakarta Sans"],
+ "body-md": ["Plus Jakarta Sans"],
+ "title-md": ["Plus Jakarta Sans"],
+ "display-lg": ["Plus Jakarta Sans"],
+ "body-lg": ["Plus Jakarta Sans"],
+ "body-sm": ["Plus Jakarta Sans"],
+ "headline-lg-mobile": ["Plus Jakarta Sans"],
+ "label-md": ["Plus Jakarta Sans"],
+ "display-lg-mobile": ["Plus Jakarta Sans"],
+ "headline-md": ["Plus Jakarta Sans"],
+ "headline-lg": ["Plus Jakarta Sans"]
+ },
+ "fontSize": {
+ "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600" }],
+ "headline-sm": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+ "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.03em", "fontWeight": "500" }],
+ "body-md": ["16px", { "lineHeight": "26px", "fontWeight": "400" }],
+ "title-md": ["18px", { "lineHeight": "26px", "fontWeight": "600" }],
+ "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+ "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+ "body-sm": ["14px", { "lineHeight": "22px", "fontWeight": "400" }],
+ "headline-lg-mobile": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.015em", "fontWeight": "700" }],
+ "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600" }],
+ "display-lg-mobile": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+ "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+ "headline-lg": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.015em", "fontWeight": "700" }]
+ }
+ }
+ }
+ }
+ </script>
+  <link rel="stylesheet" href="/assets/style.css?v=20261216">
+  <% if (seo.jsonLd) { %>
+  <script type="application/ld+json"><%- JSON.stringify(seo.jsonLd) %></script>
+  <% } %>
+</head>
+<body class="bg-[#F6FAF8] text-[#12231C] font-sans antialiased">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <% if (settings.announcement_banner) { %>
+  <div class="announce-bar"><%= settings.announcement_banner %></div>
+  <% } %>

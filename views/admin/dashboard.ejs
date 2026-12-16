@@ -1,0 +1,57 @@
+<%- include('../partials/head') %>
+<%- include('../partials/header') %>
+<%- include('../partials/flash') %>
+
+<div class="container portal-shell">
+  <%- include('./sidebar') %>
+
+  <div class="portal-main">
+    <p class="kicker-ink">Admin Portal</p>
+    <h1>Academy Operations Overview</h1>
+
+    <div class="grid-4" style="margin-bottom:1.5rem;">
+      <div class="card"><span style="font-size:0.8rem; color:var(--ink-3); font-weight:700;">Students</span><strong style="font-size:1.7rem;"><%= stats.students %></strong></div>
+      <div class="card"><span style="font-size:0.8rem; color:var(--ink-3); font-weight:700;">Active Bookings</span><strong style="font-size:1.7rem; color:var(--brand);"><%= stats.bookingsOpen %></strong></div>
+      <div class="card"><span style="font-size:0.8rem; color:var(--ink-3); font-weight:700;">Quiz Attempts</span><strong style="font-size:1.7rem;"><%= stats.attempts %></strong></div>
+      <div class="card"><span style="font-size:0.8rem; color:var(--ink-3); font-weight:700;">New Inquiries</span><strong style="font-size:1.7rem;"><%= stats.newMessages %></strong></div>
+      <div class="card"><span style="font-size:0.8rem; color:var(--ink-3); font-weight:700;">Courses</span><strong style="font-size:1.5rem;"><%= stats.courses %></strong></div>
+      <div class="card"><span style="font-size:0.8rem; color:var(--ink-3); font-weight:700;">Grammar Topics</span><strong style="font-size:1.5rem;"><%= stats.grammarTopics %></strong></div>
+      <div class="card"><span style="font-size:0.8rem; color:var(--ink-3); font-weight:700;">Study PDFs</span><strong style="font-size:1.5rem;"><%= stats.resources %></strong></div>
+      <div class="card"><span style="font-size:0.8rem; color:var(--ink-3); font-weight:700;">Blog Articles</span><strong style="font-size:1.5rem;"><%= stats.posts %></strong></div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.6rem;">
+          <h3 style="margin:0;">Recent Consultation Bookings</h3>
+          <a href="/admin/bookings" style="font-size:0.85rem; font-weight:700;">Manage →</a>
+        </div>
+        <% if (recentBookings.length) { %>
+        <% recentBookings.forEach((b) => { %>
+        <div style="padding:0.55rem 0; border-bottom:1px solid var(--line-2); display:flex; justify-content:space-between; gap:0.5rem;">
+          <div><strong><%= b.student_name %></strong><div style="font-size:0.82rem; color:var(--ink-3);"><%= b.booking_date %> · <%= b.booking_time %></div></div>
+          <span class="badge"><%= b.status %></span>
+        </div>
+        <% }) %>
+        <% } else { %><p style="color:var(--ink-2);">No bookings yet.</p><% } %>
+      </div>
+
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.6rem;">
+          <h3 style="margin:0;">Recent Quiz Submissions</h3>
+          <a href="/admin/results" style="font-size:0.85rem; font-weight:700;">All Results →</a>
+        </div>
+        <% if (recentAttempts.length) { %>
+        <% recentAttempts.forEach((a) => { %>
+        <div style="padding:0.55rem 0; border-bottom:1px solid var(--line-2); display:flex; justify-content:space-between; gap:0.5rem;">
+          <div><strong><%= a.student_name || 'Guest Learner' %></strong><div style="font-size:0.82rem; color:var(--ink-3);"><%= a.quiz_title %></div></div>
+          <span class="badge badge-ok"><%= a.percentage %>%</span>
+        </div>
+        <% }) %>
+        <% } else { %><p style="color:var(--ink-2);">No quiz attempts yet.</p><% } %>
+      </div>
+    </div>
+  </div>
+</div>
+
+<%- include('../partials/footer') %>

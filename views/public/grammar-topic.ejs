@@ -1,0 +1,136 @@
+<%- include('../partials/head') %>
+<%- include('../partials/header') %>
+<%- include('../partials/flash') %>
+
+<section class="page-hero">
+  <div class="container narrow">
+    <p class="kicker-ink"><a href="/english-grammar" style="text-decoration:none; color:inherit;">← All 18 Grammar Topics</a> · Topic <%= topic.topic_number %> · <%= topic.level %></p>
+    <h1><%= topic.title %></h1>
+    <p class="lede"><%= topic.summary %></p>
+
+    <% if (currentUser && currentUser.role === 'student') { %>
+    <form method="post" action="/student/lessons/<%= topic.id %>/complete" style="display:inline-flex; gap:0.6rem; align-items:center; margin-top:0.5rem;">
+      <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+      <input type="hidden" name="redirect_to" value="lesson">
+      <% if (progress && progress.status === 'completed') { %>
+        <span class="badge badge-ok">Completed</span>
+        <input type="hidden" name="status" value="in_progress">
+        <button class="btn btn-ghost btn-sm" type="submit">Mark as Pending</button>
+      <% } else { %>
+        <input type="hidden" name="status" value="completed">
+        <button class="btn btn-primary btn-sm" type="submit">Mark Lesson Complete</button>
+      <% } %>
+    </form>
+    <% } %>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0.5rem;">
+  <div class="container narrow">
+    <div class="card" style="margin-bottom:1.4rem;">
+      <h2>Simple Explanation</h2>
+      <p style="margin-bottom:0; color:var(--ink-2);"><%= topic.explanation %></p>
+    </div>
+
+    <div class="card" style="margin-bottom:1.4rem;">
+      <h2>Key Rules</h2>
+      <ul style="margin-bottom:0;">
+        <% topic.rules.forEach((rule) => { %>
+        <li><%= rule %></li>
+        <% }) %>
+      </ul>
+    </div>
+
+    <div class="card" style="margin-bottom:1.4rem;">
+      <h2>Examples in Context</h2>
+      <% topic.examples.forEach((ex) => { %>
+      <div style="padding:0.7rem 0; border-bottom:1px solid var(--line-2);">
+        <p style="margin-bottom:0.2rem; font-weight:700;"><%= ex.sentence %></p>
+        <% if (ex.note) { %><p style="margin-bottom:0; font-size:0.9rem; color:var(--ink-2);"><%= ex.note %></p><% } %>
+      </div>
+      <% }) %>
+    </div>
+
+    <div class="card" style="margin-bottom:1.4rem;">
+      <h2>Incorrect vs. Correct Sentences</h2>
+      <% topic.mistakes.forEach((m) => { %>
+      <div class="compare-grid">
+        <div class="compare-box compare-wrong">
+          <strong style="color:var(--danger); font-size:0.8rem; text-transform:uppercase;">Incorrect</strong>
+          <p style="margin:0.25rem 0 0;"><%= m.wrong %></p>
+        </div>
+        <div class="compare-box compare-right">
+          <strong style="color:var(--ok); font-size:0.8rem; text-transform:uppercase;">Correct</strong>
+          <p style="margin:0.25rem 0 0;"><%= m.right %></p>
+        </div>
+      </div>
+      <% if (m.why) { %><p style="font-size:0.92rem; color:var(--ink-2); margin-bottom:1rem;"><strong>Why:</strong> <%= m.why %></p><% } %>
+      <% }) %>
+    </div>
+
+    <% if (topic.exercises.length) { %>
+    <div style="margin-bottom:1.8rem;">
+      <h2>Interactive Practice Exercises</h2>
+      <% topic.exercises.forEach((ex, idx) => { %>
+      <form class="exercise-box exercise-check-form" data-slug="<%= topic.slug %>" data-index="<%= idx %>">
+        <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+        <p style="font-weight:700; margin-bottom:0.5rem;"><%= idx + 1 %>. <%= ex.question %></p>
+        <div style="display:flex; gap:0.6rem; flex-wrap:wrap;">
+          <input type="text" name="answer" placeholder="Type your answer..." required style="flex:1; min-width:210px; padding:0.55rem 0.75rem; border-radius:9px; border:1.5px solid var(--line); font-family:inherit;">
+          <button class="btn btn-primary btn-sm" type="submit">Check Answer</button>
+        </div>
+        <div class="exercise-feedback" hidden></div>
+      </form>
+      <% }) %>
+    </div>
+    <% } %>
+
+    <% if (quiz && questions.length) { %>
+    <div id="topic-quiz" style="margin-bottom:2rem;">
+      <h2>Topic Quiz: Test Your Understanding</h2>
+
+      <% if (quizResult) { %>
+      <div class="alert <%= quizResult.percentage >= 60 ? 'alert-success' : 'alert-info' %>">
+        Your Score: <strong><%= quizResult.score %> / <%= quizResult.total %> (<%= quizResult.percentage %>%)</strong>
+        <% if (currentUser) { %> — Saved to your student progress!<% } %>
+      </div>
+      <% quizResult.breakdown.forEach((b, idx) => { %>
+      <div class="quiz-question" style="border-color:<%= b.isCorrect ? '#B4E2CD' : '#ECC5BF' %>;">
+        <p style="font-weight:700; margin-bottom:0.4rem;"><%= idx + 1 %>. <%= b.prompt %></p>
+        <p style="margin-bottom:0.25rem;">Your answer: <strong><%= b.selected || '(No answer)' %></strong> · Correct: <strong><%= b.correctAnswer %></strong></p>
+        <p style="margin-bottom:0; color:var(--ink-2); font-size:0.93rem;"><%= b.explanation %></p>
+      </div>
+      <% }) %>
+      <a class="btn btn-ghost" href="/english-grammar/<%= topic.slug %>#topic-quiz">Retake Topic Quiz</a>
+      <% } else { %>
+      <form method="post" action="/english-grammar/<%= topic.slug %>/quiz" data-loading>
+        <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+        <% questions.forEach((q, idx) => { %>
+        <div class="quiz-question">
+          <p style="font-weight:700; margin-bottom:0.4rem;"><%= idx + 1 %>. <%= q.prompt %></p>
+          <% q.options.forEach((opt) => { %>
+          <label class="quiz-option">
+            <input type="radio" name="q_<%= q.id %>" value="<%= opt %>" required>
+            <span><%= opt %></span>
+          </label>
+          <% }) %>
+        </div>
+        <% }) %>
+        <button class="btn btn-primary" type="submit">Submit Quiz &amp; View Explanations</button>
+      </form>
+      <% } %>
+    </div>
+    <% } %>
+
+    <div style="display:flex; justify-content:space-between; gap:1rem; flex-wrap:wrap; border-top:1px solid var(--line); padding-top:1.3rem;">
+      <% if (prevTopic) { %>
+        <a class="btn btn-ghost" href="/english-grammar/<%= prevTopic.slug %>">← <%= prevTopic.topic_number %>. <%= prevTopic.title %></a>
+      <% } else { %><span></span><% } %>
+      <% if (nextTopic) { %>
+        <a class="btn btn-primary" href="/english-grammar/<%= nextTopic.slug %>">Next: <%= nextTopic.topic_number %>. <%= nextTopic.title %> →</a>
+      <% } %>
+    </div>
+  </div>
+</section>
+
+<%- include('../partials/footer') %>

@@ -1,0 +1,50 @@
+<%- include('../partials/head') %>
+<%- include('../partials/header') %>
+<%- include('../partials/flash') %>
+
+<div class="container portal-shell">
+  <%- include('./sidebar') %>
+
+  <div class="portal-main">
+    <p class="kicker-ink">Admin Portal</p>
+    <h1>Students &amp; Learning Progress</h1>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Student</th>
+            <th>Level</th>
+            <th>Enrolled</th>
+            <th>Completed Lessons</th>
+            <th>Quizzes (Avg)</th>
+            <th>Status</th>
+            <% if (currentUser.role === 'super_admin') { %><th>Action</th><% } %>
+          </tr>
+        </thead>
+        <tbody>
+          <% students.forEach((s) => { %>
+          <tr>
+            <td><strong><%= s.name %></strong><br><span style="font-size:0.82rem; color:var(--ink-3);"><%= s.email %></span></td>
+            <td><span class="badge"><%= s.english_level %></span></td>
+            <td><%= s.course_count %></td>
+            <td><%= s.completed_lessons %> / 18</td>
+            <td><%= s.quiz_count %> (<%= s.avg_score !== null ? s.avg_score + '%' : '—' %>)</td>
+            <td><span class="badge <%= s.is_active ? 'badge-ok' : 'badge-danger' %>"><%= s.is_active ? 'Active' : 'Disabled' %></span></td>
+            <% if (currentUser.role === 'super_admin') { %>
+            <td>
+              <form method="post" action="/admin/students/<%= s.id %>/toggle">
+                <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                <button class="btn btn-ghost btn-sm" type="submit"><%= s.is_active ? 'Disable' : 'Enable' %></button>
+              </form>
+            </td>
+            <% } %>
+          </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<%- include('../partials/footer') %>

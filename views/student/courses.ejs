@@ -1,0 +1,57 @@
+<%- include('../partials/head') %>
+<%- include('../partials/header') %>
+<%- include('../partials/flash') %>
+
+<div class="container portal-shell">
+  <%- include('./sidebar') %>
+
+  <div class="portal-main">
+    <p class="kicker-ink">Student Portal</p>
+    <h1>My Enrolled Courses</h1>
+    <% if (enrolledCourses.length) { %>
+    <div class="grid-2" style="margin-bottom:2rem;">
+      <% enrolledCourses.forEach((c) => { %>
+      <article class="card">
+        <div style="display:flex; gap:0.4rem; margin-bottom:0.5rem;">
+          <span class="badge badge-ok"><%= c.enrollment_status %></span>
+          <span class="badge"><%= c.level %></span>
+        </div>
+        <h3><a href="/courses/<%= c.slug %>" style="text-decoration:none; color:inherit;"><%= c.title %></a></h3>
+        <p style="color:var(--ink-2); font-size:0.93rem;"><%= c.summary %></p>
+        <ul style="font-size:0.9rem; color:var(--ink-2);">
+          <% c.syllabus.slice(0, 3).forEach((s) => { %><li><%= s %></li><% }) %>
+        </ul>
+        <div class="card-footer">
+          <a class="btn btn-ghost btn-sm" href="/courses/<%= c.slug %>">View Syllabus</a>
+          <a class="btn btn-primary btn-sm" href="/consultation">Book Session</a>
+        </div>
+      </article>
+      <% }) %>
+    </div>
+    <% } else { %>
+    <div class="empty-state" style="margin-bottom:2rem;">You haven't enrolled in a course yet. Choose one below to begin.</div>
+    <% } %>
+
+    <% if (availableCourses.length) { %>
+    <h2>Explore More Courses</h2>
+    <div class="grid-2">
+      <% availableCourses.forEach((c) => { %>
+      <article class="card">
+        <span class="badge" style="align-self:start; margin-bottom:0.5rem;"><%= c.level %> · <%= c.duration_weeks %> weeks</span>
+        <h3><%= c.title %></h3>
+        <p style="color:var(--ink-2); font-size:0.93rem;"><%= c.summary %></p>
+        <div class="card-footer">
+          <form method="post" action="/student/courses/<%= c.id %>/enroll">
+            <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+            <button class="btn btn-primary btn-sm" type="submit">Enroll Free</button>
+          </form>
+          <a class="btn btn-ghost btn-sm" href="/courses/<%= c.slug %>">Details</a>
+        </div>
+      </article>
+      <% }) %>
+    </div>
+    <% } %>
+  </div>
+</div>
+
+<%- include('../partials/footer') %>

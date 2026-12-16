@@ -1,0 +1,146 @@
+<%- include('../partials/head') %>
+<%- include('../partials/header') %>
+<%- include('../partials/flash') %>
+
+<section class="section" style="padding-top:2rem;">
+  <div class="container narrow" style="max-width:640px;">
+    <!-- 3-Step Stepper -->
+    <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:0.75rem; margin-bottom:1.6rem;">
+      <div class="card" style="padding:0.85rem; border-color:var(--brand); background:var(--pick); text-align:center;">
+        <span class="step-num" style="margin:0 auto 0.35rem;">1</span>
+        <strong style="font-size:0.86rem; color:var(--brand-deep);">Payment</strong>
+      </div>
+      <div class="card" style="padding:0.85rem; text-align:center; opacity:0.78;">
+        <span class="step-num" style="margin:0 auto 0.35rem; background:var(--line); color:var(--ink-2);">2</span>
+        <strong style="font-size:0.86rem;">Verify Mobile Number</strong>
+      </div>
+      <div class="card" style="padding:0.85rem; text-align:center; opacity:0.78;">
+        <span class="step-num" style="margin:0 auto 0.35rem; background:var(--line); color:var(--ink-2);">3</span>
+        <strong style="font-size:0.86rem;">Book a Slot</strong>
+      </div>
+    </div>
+
+    <div class="card" style="padding:1.8rem;">
+      <p class="kicker-ink" style="margin-bottom:0.35rem;"><%= settings.site_name || 'Find Sukoons' %></p>
+      <h1 style="font-size:1.55rem; margin-bottom:0.4rem;">You're one step away from meeting your perfect English tutor</h1>
+      <p style="color:var(--ink-2); font-size:0.94rem; margin-bottom:1.4rem;">Complete your ₹99.00 trial payment below to verify your number and pick your 1-on-1 slot.</p>
+
+      <h2 style="font-size:1.1rem; margin-bottom:1rem; padding-bottom:0.5rem; border-bottom:1px solid var(--line-2);">Payment Details</h2>
+
+      <div class="field">
+        <label for="pay_name">Name</label>
+        <input id="pay_name" type="text" required value="<%= currentUser ? currentUser.name : '' %>" placeholder="Enter Name">
+      </div>
+
+      <div class="field">
+        <label for="pay_email">Email</label>
+        <input id="pay_email" type="email" required value="<%= currentUser ? currentUser.email : '' %>" placeholder="Enter email">
+      </div>
+
+      <div class="field">
+        <label for="pay_phone">Phone No.</label>
+        <div style="display:flex; gap:0.5rem; align-items:center;">
+          <span style="padding:0.65rem 0.85rem; border:1.5px solid var(--line); border-radius:10px; background:var(--page); font-weight:700; font-size:0.92rem; white-space:nowrap;">(IN) +91</span>
+          <input id="pay_phone" type="tel" required value="<%= currentUser ? (currentUser.phone || '') : '' %>" placeholder="Enter mobile number" style="flex:1;">
+        </div>
+      </div>
+
+      <div style="display:flex; justify-content:space-between; align-items:center; padding:0.9rem 1rem; background:var(--pick); border:1.5px solid #C6E6D6; border-radius:12px; margin-bottom:0.8rem;">
+        <span style="font-weight:700;">Amount</span>
+        <strong style="font-size:1.35rem; color:var(--brand-deep);">₹99.00</strong>
+      </div>
+
+      <p style="font-size:0.86rem; color:var(--ink-2); margin-bottom:1rem;">Please ensure your details are correct before proceeding.</p>
+
+      <div style="display:flex; gap:0.45rem; flex-wrap:wrap; margin-bottom:1.1rem;">
+        <span class="badge">UPI</span>
+        <span class="badge">Visa / Mastercard</span>
+        <span class="badge">RuPay</span>
+        <span class="badge">NetBanking</span>
+        <span class="badge">Wallets</span>
+      </div>
+
+      <input type="hidden" id="pay_csrf" value="<%= csrfToken %>">
+      <div id="pay-status" class="alert alert-info" hidden></div>
+
+      <button id="btn-razorpay" class="btn btn-primary" type="button" style="width:100%; font-size:1rem; padding:0.82rem;">
+        Pay ₹99.00
+      </button>
+
+      <div style="margin-top:0.75rem; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem;">
+        <button id="btn-stripe" class="btn btn-ghost btn-sm" type="button">International Card (Stripe)</button>
+        <a href="/refund-policy" style="font-size:0.85rem; color:var(--ink-3);">Refund &amp; Cancellation Policy</a>
+      </div>
+
+      <% if (!razorpayEnabled || !stripeEnabled) { %>
+      <p style="margin-top:0.9rem; margin-bottom:0; font-size:0.82rem; color:var(--ink-3);">
+        Gateway status:
+        Razorpay = <strong><%= razorpayEnabled ? 'Ready' : 'Add RAZORPAY_KEY_ID & RAZORPAY_KEY_SECRET in .env' %></strong> ·
+        Stripe = <strong><%= stripeEnabled ? 'Ready' : 'Add STRIPE_SECRET_KEY & STRIPE_PUBLISHABLE_KEY in .env' %></strong>
+      </p>
+      <% } %>
+    </div>
+  </div>
+</section>
+
+<script>
+(function () {
+  var statusEl = document.getElementById('pay-status');
+  var csrfEl = document.getElementById('pay_csrf');
+  var nameEl = document.getElementById('pay_name');
+  var emailEl = document.getElementById('pay_email');
+  var phoneEl = document.getElementById('pay_phone');
+
+  function showMsg(msg, isErr) {
+    statusEl.hidden = false;
+    statusEl.className = 'alert ' + (isErr ? 'alert-error' : 'alert-info');
+    statusEl.textContent = msg;
+  }
+
+  function getCustomer() {
+    var rawPhone = phoneEl.value.trim();
+    var fullPhone = rawPhone.startsWith('+') ? rawPhone : '+91' + rawPhone.replace(/^0+/, '');
+    return {
+      name: nameEl.value.trim(),
+      email: emailEl.value.trim(),
+      phone: fullPhone,
+    };
+  }
+
+  var rzpBtn = document.getElementById('btn-razorpay');
+  if (rzpBtn) {
+    rzpBtn.addEventListener('click', function () {
+      fetch('/api/payments/razorpay/order', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'x-csrf-token': csrfEl.value },
+        body: JSON.stringify(getCustomer()),
+      })
+        .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
+        .then(function (res) {
+          if (!res.ok) return showMsg(res.d.error || 'Could not start Razorpay checkout.', true);
+          showMsg('Razorpay order created (' + res.d.orderId + '). Proceeding to payment...', false);
+        })
+        .catch(function () { showMsg('Network error starting Razorpay.', true); });
+    });
+  }
+
+  var stripeBtn = document.getElementById('btn-stripe');
+  if (stripeBtn) {
+    stripeBtn.addEventListener('click', function () {
+      fetch('/api/payments/stripe/session', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'x-csrf-token': csrfEl.value },
+        body: JSON.stringify(getCustomer()),
+      })
+        .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
+        .then(function (res) {
+          if (!res.ok) return showMsg(res.d.error || 'Could not start Stripe checkout.', true);
+          if (res.d.url) window.location.href = res.d.url;
+        })
+        .catch(function () { showMsg('Network error starting Stripe.', true); });
+    });
+  }
+})();
+</script>
+
+<%- include('../partials/footer') %>

@@ -1,0 +1,33 @@
+<%- include('../partials/head') %>
+<%- include('../partials/header') %>
+<%- include('../partials/flash') %>
+
+<div class="container portal-shell">
+  <%- include('./sidebar') %>
+
+  <div class="portal-main">
+    <p class="kicker-ink">Super Admin</p>
+    <h1>Manage Website Content &amp; Settings</h1>
+
+    <form method="post" action="/admin/settings" class="card">
+      <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+      <div class="form-grid">
+        <div class="field"><label for="s_name">Site / Brand Name</label><input id="s_name" type="text" name="site_name" value="<%= settings.site_name || '' %>" required></div>
+        <div class="field"><label for="s_tag">Site Tagline</label><input id="s_tag" type="text" name="site_tagline" value="<%= settings.site_tagline || '' %>"></div>
+        <div class="field"><label for="s_kick">Homepage Hero Kicker</label><input id="s_kick" type="text" name="hero_kicker" value="<%= settings.hero_kicker || '' %>"></div>
+        <div class="field"><label for="s_htitle">Homepage Hero Headline</label><input id="s_htitle" type="text" name="hero_title" value="<%= settings.hero_title || '' %>"></div>
+        <div class="field field-full"><label for="s_hlede">Homepage Hero Subheadline</label><textarea id="s_hlede" name="hero_lede"><%= settings.hero_lede || '' %></textarea></div>
+        <div class="field"><label for="s_phone">Phone Number</label><input id="s_phone" type="text" name="contact_phone" value="<%= settings.contact_phone || '' %>"></div>
+        <div class="field"><label for="s_wa">WhatsApp URL</label><input id="s_wa" type="url" name="whatsapp_url" value="<%= settings.whatsapp_url || '' %>"></div>
+        <div class="field"><label for="s_e1">Primary Email</label><input id="s_e1" type="email" name="contact_email_primary" value="<%= settings.contact_email_primary || '' %>"></div>
+        <div class="field"><label for="s_e2">Alternate Email</label><input id="s_e2" type="email" name="contact_email_secondary" value="<%= settings.contact_email_secondary || '' %>"></div>
+        <div class="field"><label for="s_hrs">Business Hours</label><input id="s_hrs" type="text" name="business_hours" value="<%= settings.business_hours || '' %>"></div>
+        <div class="field"><label for="s_mode">Delivery Mode</label><input id="s_mode" type="text" name="business_mode" value="<%= settings.business_mode || '' %>"></div>
+        <div class="field field-full"><label for="s_ban">Top Announcement Bar (leave empty to hide)</label><input id="s_ban" type="text" name="announcement_banner" value="<%= settings.announcement_banner || '' %>" placeholder="Optional site-wide notice..."></div>
+      </div>
+      <button class="btn btn-primary" type="submit">Save Website Content</button>
+    </form>
+  </div>
+</div>
+
+<%- include('../partials/footer') %>

@@ -1,0 +1,64 @@
+<%- include('../partials/head') %>
+<%- include('../partials/header') %>
+<%- include('../partials/flash') %>
+
+<div class="container portal-shell">
+  <%- include('./sidebar') %>
+
+  <div class="portal-main">
+    <p class="kicker-ink">Student Portal</p>
+    <h1>Profile &amp; Password Management</h1>
+
+    <div class="grid-2">
+      <form method="post" action="/student/profile" class="card">
+        <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+        <h2>Student Profile</h2>
+        <div class="field">
+          <label for="p_name">Full Name</label>
+          <input id="p_name" type="text" name="name" required value="<%= currentUser.name %>">
+        </div>
+        <div class="field">
+          <label for="p_email">Email (Login ID)</label>
+          <input id="p_email" type="email" value="<%= currentUser.email %>" disabled>
+        </div>
+        <div class="field">
+          <label for="p_phone">Phone / WhatsApp</label>
+          <input id="p_phone" type="tel" name="phone" value="<%= currentUser.phone || '' %>">
+        </div>
+        <div class="field">
+          <label for="p_level">English Level</label>
+          <select id="p_level" name="english_level">
+            <% ['Beginner', 'Intermediate', 'Advanced'].forEach((lvl) => { %>
+            <option value="<%= lvl %>" <%= currentUser.english_level === lvl ? 'selected' : '' %>><%= lvl %></option>
+            <% }) %>
+          </select>
+        </div>
+        <div class="field">
+          <label for="p_goal">Learning Goal</label>
+          <textarea id="p_goal" name="learning_goal"><%= currentUser.learning_goal || '' %></textarea>
+        </div>
+        <button class="btn btn-primary" type="submit">Save Profile</button>
+      </form>
+
+      <form method="post" action="/student/password" class="card" style="align-self:start;">
+        <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+        <h2>Change Password</h2>
+        <div class="field">
+          <label for="current_password">Current Password</label>
+          <input id="current_password" type="password" name="current_password" required autocomplete="current-password">
+        </div>
+        <div class="field">
+          <label for="new_password">New Password (8+ characters)</label>
+          <input id="new_password" type="password" name="new_password" required minlength="8" autocomplete="new-password">
+        </div>
+        <div class="field">
+          <label for="confirm_password">Confirm New Password</label>
+          <input id="confirm_password" type="password" name="confirm_password" required minlength="8" autocomplete="new-password">
+        </div>
+        <button class="btn btn-ghost" type="submit">Update Password</button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<%- include('../partials/footer') %>

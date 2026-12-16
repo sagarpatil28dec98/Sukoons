@@ -1,0 +1,16 @@
+<%- include('../partials/head') %>
+<%- include('../partials/header') %>
+
+<section class="page-hero">
+  <div class="container narrow">
+    <p class="kicker-ink">Status <%= statusCode || 500 %></p>
+    <h1><%= title || 'Something went wrong' %></h1>
+    <p class="lede"><%= message || 'Please try again or return to the homepage.' %></p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="/">Return Home</a>
+      <a class="btn btn-ghost" href="/contact">Contact Support</a>
+    </div>
+  </div>
+</section>
+
+<%- include('../partials/footer') %>

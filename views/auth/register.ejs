@@ -1,0 +1,66 @@
+<%- include('../partials/head') %>
+<%- include('../partials/header') %>
+<%- include('../partials/flash') %>
+
+<section class="section">
+  <div class="container narrow" style="max-width:560px;">
+    <div class="card">
+      <p class="kicker-ink">Free Student Account</p>
+      <h1>Register for Find Sukoons</h1>
+      <p style="color:var(--ink-2);">Track your progress across all 18 grammar lessons, save quiz scores, download PDFs, and manage coaching bookings.</p>
+
+      <% if (formErrors && formErrors.length) { %>
+      <div class="alert alert-error">
+        <ul style="margin:0;">
+          <% formErrors.forEach((e) => { %><li><%= e %></li><% }) %>
+        </ul>
+      </div>
+      <% } %>
+
+      <form method="post" action="/register" data-loading>
+        <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+        <div class="form-grid">
+          <div class="field">
+            <label for="name">Full Name</label>
+            <input id="name" type="text" name="name" required value="<%= formData.name || '' %>">
+          </div>
+          <div class="field">
+            <label for="email">Email Address</label>
+            <input id="email" type="email" name="email" required value="<%= formData.email || '' %>">
+          </div>
+          <div class="field">
+            <label for="phone">Phone / WhatsApp (Optional)</label>
+            <input id="phone" type="tel" name="phone" value="<%= formData.phone || '' %>">
+          </div>
+          <div class="field">
+            <label for="english_level">Current Level</label>
+            <select id="english_level" name="english_level">
+              <% ['Beginner', 'Intermediate', 'Advanced'].forEach((lvl) => { %>
+              <option value="<%= lvl %>" <%= formData.english_level === lvl ? 'selected' : '' %>><%= lvl %></option>
+              <% }) %>
+            </select>
+          </div>
+          <div class="field field-full">
+            <label for="learning_goal">Primary Learning Goal (Optional)</label>
+            <input id="learning_goal" type="text" name="learning_goal" value="<%= formData.learning_goal || '' %>" placeholder="e.g. Spoken confidence, interview prep, grammar foundations">
+          </div>
+          <div class="field">
+            <label for="password">Password (8+ characters)</label>
+            <input id="password" type="password" name="password" required minlength="8" autocomplete="new-password">
+          </div>
+          <div class="field">
+            <label for="confirm_password">Confirm Password</label>
+            <input id="confirm_password" type="password" name="confirm_password" required minlength="8" autocomplete="new-password">
+          </div>
+        </div>
+        <button class="btn btn-primary" type="submit" style="width:100%;">Create Student Account</button>
+      </form>
+
+      <p style="margin-top:1rem; margin-bottom:0; font-size:0.92rem; color:var(--ink-2);">
+        Already registered? <a href="/login">Log in here</a>.
+      </p>
+    </div>
+  </div>
+</section>
+
+<%- include('../partials/footer') %>

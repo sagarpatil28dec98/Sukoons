@@ -1,0 +1,56 @@
+<%- include('../partials/head') %>
+<%- include('../partials/header') %>
+<%- include('../partials/flash') %>
+
+<div class="container portal-shell">
+  <%- include('./sidebar') %>
+
+  <div class="portal-main">
+    <p class="kicker-ink">Admin Portal</p>
+    <h1>Consultation Bookings</h1>
+
+    <% if (bookings.length) { %>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Ref &amp; Student</th><th>Type &amp; Slot</th><th>Level &amp; Goals</th><th>Update Status &amp; Coach Notes</th></tr></thead>
+        <tbody>
+          <% bookings.forEach((b) => { %>
+          <tr>
+            <td>
+              <strong><%= b.booking_ref %></strong><br>
+              <%= b.student_name %><br>
+              <span style="font-size:0.82rem; color:var(--ink-3);"><%= b.student_email %><br><%= b.student_phone %></span>
+            </td>
+            <td>
+              <strong><%= b.consultation_type %></strong><br>
+              <%= b.booking_date %> · <%= b.booking_time %><br>
+              <span class="badge <%= b.status === 'confirmed' || b.status === 'completed' ? 'badge-ok' : (b.status === 'cancelled' ? 'badge-danger' : 'badge-warn') %>"><%= b.status %></span>
+            </td>
+            <td style="font-size:0.88rem; max-width:220px;">
+              <strong><%= b.english_level %></strong><br>
+              <%= b.goals || '—' %>
+            </td>
+            <td>
+              <form method="post" action="/admin/bookings/<%= b.id %>/status" style="display:flex; flex-direction:column; gap:0.4rem;">
+                <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                <select name="status" style="padding:0.35rem; border-radius:8px; border:1px solid var(--line);">
+                  <% ['pending', 'confirmed', 'completed', 'cancelled'].forEach((st) => { %>
+                  <option value="<%= st %>" <%= b.status === st ? 'selected' : '' %>><%= st %></option>
+                  <% }) %>
+                </select>
+                <input type="text" name="coach_notes" value="<%= b.coach_notes || '' %>" placeholder="Coach notes / call summary..." style="padding:0.35rem 0.5rem; border-radius:8px; border:1px solid var(--line);">
+                <button class="btn btn-primary btn-sm" type="submit">Save</button>
+              </form>
+            </td>
+          </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+    <% } else { %>
+    <div class="empty-state">No consultation bookings yet.</div>
+    <% } %>
+  </div>
+</div>
+
+<%- include('../partials/footer') %>

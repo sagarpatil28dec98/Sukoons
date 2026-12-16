@@ -1,0 +1,38 @@
+<%- include('../partials/head') %>
+<%- include('../partials/header') %>
+<%- include('../partials/flash') %>
+
+<section class="page-hero">
+  <div class="container narrow">
+    <p class="kicker-ink">Frequently Asked Questions</p>
+    <h1>Answers about courses, fees, sessions &amp; policies</h1>
+    <p class="lede">Everything you need to know before starting your English grammar lessons or booking a 1-on-1 coaching session.</p>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0.5rem;">
+  <div class="container narrow">
+    <% faqs.forEach((f, idx) => { %>
+    <div class="faq-item">
+      <button class="faq-trigger" type="button" aria-expanded="<%= idx === 0 ? 'true' : 'false' %>" aria-controls="faq-panel-<%= idx %>">
+        <span><small style="display:block; color:var(--brand); font-size:0.74rem; text-transform:uppercase;"><%= f.category %></small><%= f.q %></span>
+        <span aria-hidden="true">+</span>
+      </button>
+      <div id="faq-panel-<%= idx %>" class="faq-panel" <%= idx === 0 ? '' : 'hidden' %>>
+        <p style="margin:0;"><%= f.a %></p>
+      </div>
+    </div>
+    <% }) %>
+
+    <div class="card card-muted" style="margin-top:1.8rem;">
+      <h3>Still have a question?</h3>
+      <p style="color:var(--ink-2); margin-bottom:0.8rem;">Read our <a href="/refund-policy">Refund Policy</a> and <a href="/cancellation-policy">Cancellation Policy</a>, or reach out directly.</p>
+      <div style="display:flex; gap:0.7rem; flex-wrap:wrap;">
+        <a class="btn btn-primary btn-sm" href="/contact">Contact Support</a>
+        <a class="btn btn-ghost btn-sm" href="/consultation">Book a Consultation</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<%- include('../partials/footer') %>

@@ -1,0 +1,35 @@
+<%- include('../partials/head') %>
+<%- include('../partials/header') %>
+<%- include('../partials/flash') %>
+
+<section class="section">
+  <div class="container narrow" style="max-width:460px;">
+    <div class="card">
+      <p class="kicker-ink">Staff &amp; Faculty Access</p>
+      <h1>Admin &amp; Instructor Login</h1>
+      <p style="color:var(--ink-2);">Sign in with a Super Admin or Instructor account to manage courses, grammar lessons, quizzes, bookings, and website content.</p>
+
+      <% if (formErrors && formErrors.length) { %>
+      <div class="alert alert-error">
+        <% formErrors.forEach((e) => { %><div><%= e %></div><% }) %>
+      </div>
+      <% } %>
+
+      <form method="post" action="/admin/login" data-loading>
+        <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+        <div class="field">
+          <label for="adm_email">Staff Email</label>
+          <input id="adm_email" type="email" name="email" required autofocus autocomplete="username" value="<%= formData.email || '' %>">
+        </div>
+        <div class="field">
+          <label for="adm_pass">Password</label>
+          <input id="adm_pass" type="password" name="password" required autocomplete="current-password">
+        </div>
+        <button class="btn btn-primary" type="submit" style="width:100%;">Log In to Admin Portal</button>
+      </form>
+      <p style="margin-top:1rem; margin-bottom:0; font-size:0.9rem;"><a href="/">← Back to public website</a></p>
+    </div>
+  </div>
+</section>
+
+<%- include('../partials/footer') %>
