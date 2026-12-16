@@ -135,8 +135,34 @@
 <a class="hidden sm:inline-flex text-on-surface-variant dark:text-surface-variant font-label-lg text-label-lg transition-colors duration-200" href=\"/login\">Login</a>
 <a class="inline-flex items-center justify-center px-5 py-2.5 rounded-lg bg-primary-container text-on-primary font-label-lg text-label-lg" href="/checkout">Book Trial @ ₹99</a>
 </div>
+<button id="fs-mobile-btn" type="button" aria-expanded="false" aria-controls="fs-mobile-drawer" aria-label="Open menu" class="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-lg border border-[#dcebe4] bg-white text-[#12231c]">
+<span class="material-symbols-outlined text-[22px]">menu</span>
+</button>
 </div>
 </header>
+<div id="fs-mobile-drawer" class="hidden md:hidden bg-white border-b border-[#dcebe4] px-6 py-4 space-y-3">
+  <a class="block py-1.5 font-semibold text-[#3e4943]" href="/english-grammar">Grammar</a>
+  <a class="block py-1.5 font-semibold text-[#3e4943]" href="/courses/spoken-english">Spoken English</a>
+  <a class="block py-1.5 font-semibold text-[#3e4943]" href="/courses">Courses</a>
+  <a class="block py-1.5 font-semibold text-[#3e4943]" href="/practice">Practice</a>
+  <a class="block py-1.5 font-semibold text-[#3e4943]" href="/resources">Resources</a>
+  <a class="block py-1.5 font-semibold text-[#3e4943]" href="/blog">Blog</a>
+  <a class="block py-1.5 font-semibold text-[#3e4943]" href="/about">About</a>
+  <a class="block py-1.5 font-semibold text-[#147a58]" href="/login">Login</a>
+  <a class="block text-center py-2.5 px-4 rounded-lg bg-[#147a58] text-white font-semibold" href="/checkout">Book Trial @ ₹99</a>
+</div>
+<script>
+(function(){
+  var btn = document.getElementById("fs-mobile-btn");
+  var drawer = document.getElementById("fs-mobile-drawer");
+  if(!btn || !drawer) return;
+  btn.addEventListener("click", function(){
+    var open = !drawer.classList.contains("hidden");
+    drawer.classList.toggle("hidden", open);
+    btn.setAttribute("aria-expanded", open ? "false" : "true");
+  });
+})();
+</script>
 <main>
 <!-- 2) Emerald Gradient Hero -->
 <section class="bg-gradient-to-br from-primary-container to-primary text-on-primary">
