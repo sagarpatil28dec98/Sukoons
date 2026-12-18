@@ -520,7 +520,12 @@
     if (!("speechSynthesis" in window)) return;
     window.speechSynthesis.cancel();
     if (playing) {
-      var u = new SpeechSynthesisUtterance("Welcome to Find Sukoons. Take a calm breath, slow down slightly, and state your main point clearly.");
+      var u = new SpeechSynthesisUtterance("Learn English clearly. Speak with calm confidence. Master English grammar step by step and practice real conversations through gentle, distraction-free 1-on-1 audio coaching with dedicated mentors.");
+      var voices = window.speechSynthesis.getVoices() || [];
+      var female = voices.find(function(v){ return /samantha|victoria|karen|veena|moira|tessa|zira|google.*female|female/i.test(v.name) && /^en/i.test(v.lang); })
+        || voices.find(function(v){ return /^en/i.test(v.lang); });
+      if (female) u.voice = female;
+      u.pitch = 1.05;
       u.lang = "en-IN";
       u.rate = speeds[sIdx];
       u.onend = function(){ playing = false; icon.textContent = "play_arrow"; };
