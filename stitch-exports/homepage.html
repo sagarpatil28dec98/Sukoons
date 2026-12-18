@@ -497,4 +497,36 @@
  </script>
 
 
+<script>
+(function(){
+  var playBtn = Array.from(document.querySelectorAll("button")).find(function(b){ return b.textContent.indexOf("play_arrow") !== -1; });
+  var speedBtn = Array.from(document.querySelectorAll("button")).find(function(b){ return b.textContent.trim() === "1.0x"; });
+  if (!playBtn) return;
+  var icon = playBtn.querySelector(".material-symbols-outlined") || playBtn;
+  var playing = false;
+  var speeds = [1.0, 1.25, 0.8];
+  var sIdx = 0;
+
+  if (speedBtn) {
+    speedBtn.addEventListener("click", function(){
+      sIdx = (sIdx + 1) % speeds.length;
+      speedBtn.textContent = speeds[sIdx].toFixed(speeds[sIdx] === 1.25 ? 2 : 1) + "x";
+    });
+  }
+
+  playBtn.addEventListener("click", function(){
+    playing = !playing;
+    icon.textContent = playing ? "pause" : "play_arrow";
+    if (!("speechSynthesis" in window)) return;
+    window.speechSynthesis.cancel();
+    if (playing) {
+      var u = new SpeechSynthesisUtterance("Welcome to Find Sukoons. Take a calm breath, slow down slightly, and state your main point clearly.");
+      u.lang = "en-IN";
+      u.rate = speeds[sIdx];
+      u.onend = function(){ playing = false; icon.textContent = "play_arrow"; };
+      window.speechSynthesis.speak(u);
+    }
+  });
+})();
+</script>
 </body></html>
