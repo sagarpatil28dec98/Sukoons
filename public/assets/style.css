@@ -65,8 +65,11 @@ p { margin: 0 0 1rem; }
 ul, ol { margin: 0 0 1.15rem; padding-left: 1.25rem; }
 li { margin: 0 0 0.45rem; }
 
-.container { width: min(1200px, calc(100% - 2.5rem)); margin: 0 auto; }
-.container.narrow { width: min(760px, calc(100% - 2rem)); }
+.container { width: 100%; max-width: 80rem; padding-inline: 2rem; margin: 0 auto; }
+.container.narrow { width: 100%; max-width: 48rem; padding-inline: 2rem; margin: 0 auto; }
+@media (max-width: 640px) {
+  .container, .container.narrow { padding-inline: 1rem; }
+}
 
 .skip-link {
   position: absolute; left: 1rem; top: -48px;
